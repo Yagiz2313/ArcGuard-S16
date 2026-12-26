@@ -12,7 +12,7 @@ constexpr int HF_FFT_SIZE = 512;                 // 512-pt FFT on 40kHz HF chann
 constexpr int MAX_HARMONICS = 31;                // 1st..31st harmonics (50Hz..1550Hz)
 constexpr float CYCLE_DURATION_MS = 20.0f;       // 20.0 ms per 50Hz mains cycle
 
-// === ESP32-S3-WROOM-1 Hardware Pin Map (Matches hardware/kicad/arcguard_ai.net) ===
+// === ESP32-S3-WROOM-1 Hardware Pin Map (Matches hardware/kicad/arcguard_s16.net) ===
 namespace pins {
 constexpr int ADC_I_LF = 1;         // GPIO1  -> ADC1_CH0 (CT1 LF Precision Channel)
 constexpr int ADC_I_HF = 2;         // GPIO2  -> ADC1_CH1 (CT1 2.4-18kHz HF Arc Band)

@@ -1,5 +1,5 @@
-// ArcGuard AI — Native Hardware-in-the-Loop (HIL) Real-Time Firmware Runtime
-// Executes the EXACT production C++17 DSP, Edge-AI MLP Classifier, NILM, and Hybrid Breaker classes
+// ArcGuard S16 — Native Hardware-in-the-Loop (HIL) Real-Time Firmware Runtime
+// Executes the production C++17 DSP, Spectral Arc Classifier, NILM, and Hybrid Breaker classes
 // driven by the 40kHz AC grid & Cassie-Mayr arc physics model.
 // Communicates via newline-delimited JSON on stdin/stdout with web/server.js.
 

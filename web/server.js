@@ -568,7 +568,7 @@ const server = http.createServer((req, res) => {
 startNativeCppEngine();
 
 server.listen(PORT, HOST, () => {
-  console.log(`ArcGuard AI Control Center listening on http://localhost:${PORT}`);
+  console.log(`ArcGuard S16 Control Center listening on http://localhost:${PORT}`);
 });
 
 function shutdown() {

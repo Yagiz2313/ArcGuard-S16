@@ -1,5 +1,5 @@
-// ArcGuard AI — Production Dual-Core ESP32-S3 Firmware (FreeRTOS)
-// Core 1 (Priority 5, Real-Time): 40kHz Continuous ADC DMA + Zero-Cross Sync + DSP + Edge-AI + <12ms Hybrid Trip
+// ArcGuard S16 — Production Dual-Core ESP32-S3 Firmware (FreeRTOS)
+// Core 1 (Priority 5, Real-Time): 40kHz Continuous ADC DMA + Zero-Cross Sync + DSP + AFDD + <12ms Hybrid Trip
 // Core 0 (Priority 2, Comms/UI):  Wi-Fi/MQTT Telemetry, 0.91" OLED Display, RGB Lightpipe, IEC 62606 Test Button, OTA
 
 #if defined(ARCGUARD_TARGET_ESP32S3)
@@ -106,7 +106,7 @@ void protectionTaskCore1(void* /*param*/) {
             g_buf_rcd[n] = raw_rcd * SCALE_RCD;
         }
 
-        // Execute identical deterministic DSP + Edge-AI + Protection stack
+        // Execute deterministic DSP + AFDD + Hybrid Breaker protection stack
         CycleMetrics m = g_dsp.processCycle(g_buf_v, g_buf_i_lf, g_buf_i_hf, g_buf_rcd, SAMPLES_PER_CYCLE);
         ArcInferenceResult arc = g_arc_ai.evaluate(m, g_cfg);
         NilmSnapshot nilm = g_nilm.update(m);

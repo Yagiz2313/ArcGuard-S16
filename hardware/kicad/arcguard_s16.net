@@ -1,6 +1,6 @@
 (export (version "E")
   (design
-    (source "arcguard_ai.kicad_sch")
+    (source "arcguard_s16.kicad_sch")
     (date "2026-12-26")
     (tool "ArcGuard EDA Generator Rev 1.0"))
   (components

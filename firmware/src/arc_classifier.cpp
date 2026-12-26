@@ -42,7 +42,7 @@ float ArcClassifier::iec62606MaxTripMs(float i_rms) {
 
 void ArcClassifier::runEdgeMlp(const std::array<float, INPUT_DIM>& x,
                                std::array<float, OUTPUT_DIM>& probs) const {
-    // Calibrated Edge-AI 2-Layer ReLU MLP (8 -> 12 -> 4)
+    // Calibrated two-stage spectral feature classifier (8 -> 12 -> 4)
     // Input vector x:
     //   x[0] = hf_energy_norm      (0..1)
     //   x[1] = shoulder_flatness   (0..1)

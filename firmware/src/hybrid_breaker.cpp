@@ -152,7 +152,7 @@ BreakerTelemetry HybridBreaker::stepCycle(const CycleMetrics& m,
         rcd_cycles_ = 0;
     }
 
-    // 3. Edge-AI IEC 62606 Arc Fault Protection (Series & Parallel Arcs)
+    // 3. IEC 62606 Arc Fault Protection (Series & Parallel Arcs)
     if (state_ == BreakerState::CLOSED && cfg.auto_trip_enabled && arc.trip_command) {
         float fault_ms = static_cast<float>(std::max(1, arc_onset_cycles_)) * CYCLE_DURATION_MS + 11.4f;
         executeArclessTrip(arc.trip_reason, fault_ms, m, arc, raw_v, raw_i, raw_hf, num_samples);

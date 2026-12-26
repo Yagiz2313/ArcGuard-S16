@@ -1,6 +1,6 @@
-// ArcGuard AI — Automated IEC 62606 (AFDD) & IEC 61009 (RCD) Compliance Verification Suite
-// Tests the exact production C++17 DSP, Edge-AI MLP Classifier, NILM, and Hybrid Breaker firmware
-// across 13 real-world safety & false-trip immunity scenarios.
+// ArcGuard S16 — Automated IEC 62606 (AFDD) & IEC 61009 (RCD) Compliance Verification Suite
+// Tests the production C++17 DSP, Spectral Arc Classifier, NILM, and Hybrid Breaker firmware
+// across 14 real-world safety & false-trip immunity scenarios.
 
 #include "arcguard_config.h"
 #include "dsp_pipeline.h"
@@ -89,7 +89,7 @@ ScenarioOutcome runScenario(const LoadSwitches& loads, FaultScenario fault, int 
 
 int main() {
     std::printf("==================================================================================\n");
-    std::printf("  ArcGuard AI — IEC 62606 (AFDD) & IEC 61009 (RCD) Firmware Verification Suite\n");
+    std::printf("  ArcGuard S16 — IEC 62606 (AFDD) & IEC 61009 (RCD) Firmware Verification Suite\n");
     std::printf("==================================================================================\n");
 
     int passed = 0;

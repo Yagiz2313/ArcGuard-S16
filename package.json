@@ -1,7 +1,7 @@
 {
-  "name": "arcguard-ai",
+  "name": "arcguard-s16",
   "version": "1.0.0",
-  "description": "ArcGuard AI — Commercial-Grade Smart AFDD (IEC 62606), Type-A RCD & Edge-AI Energy Analyzer",
+  "description": "ArcGuard S16 — IEC 62606 AFDD Smart Circuit Breaker, Type-A RCD & 40kHz Energy Analyzer",
   "private": true,
   "scripts": {
     "start": "node web/server.js",

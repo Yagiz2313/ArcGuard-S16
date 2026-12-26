@@ -26,7 +26,7 @@ struct CycleMetrics {
     float thd_i_pct = 0.0f;
     float thd_v_pct = 0.0f;
 
-    // --- AFDD Physical Arc Signature Features (Inputs to Edge-AI Classifier) ---
+    // --- AFDD Physical Arc Signature Features (Inputs to Spectral Arc Classifier) ---
     float hf_rms_a = 0.0f;              // High-frequency (2.4-18kHz) current RMS equivalent
     float hf_energy_ratio = 0.0f;       // HF RMS / max(I_rms, 0.5A)
     float shoulder_flatness = 0.0f;     // Fraction of zero-crossing zone with flat near-zero current (0..1)

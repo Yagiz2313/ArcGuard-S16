@@ -27,8 +27,8 @@ public:
 
     void reset();
 
-    // Runs quantized/float Edge-AI MLP inference + IEC 62606 adaptive trip-time accumulator
-    // Execution time on ESP32-S3 @ 240MHz: < 120 microseconds per 20ms cycle!
+    // Runs real-time arc signature classification + IEC 62606 adaptive trip-time accumulator
+    // Execution time on ESP32-S3 @ 240MHz: < 120 microseconds per 20ms cycle
     ArcInferenceResult evaluate(const CycleMetrics& m, const ProtectionConfig& cfg);
 
 private:
@@ -41,7 +41,7 @@ private:
     float loose_terminal_ewma_ = 0.0f;
     int consecutive_arc_cycles_ = 0;
 
-    // Edge-AI feature normalization & lightweight 2-layer MLP forward pass
+    // Feature normalization & calibrated two-stage scoring pass
     void runEdgeMlp(const std::array<float, INPUT_DIM>& x,
                     std::array<float, OUTPUT_DIM>& probs) const;
 

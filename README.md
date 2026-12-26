@@ -6,7 +6,7 @@
 
 | Katman | Dosyalar | Özet |
 |---|---|---|
-| **Donanım Tasarımı** | `hardware/HARDWARE_DESIGN.md`, `hardware/kicad/arcguard_ai.kicad_sch`, `hardware/kicad/arcguard_ai.net`, `hardware/enclosure/din_rail_2module_spec.md` | 4 katman PCB, CAT III 300V 7.0 mm hava + 2 mm yarık, hibrit TRIAC + 40 A latching röle |
+| **Donanım Tasarımı** | `hardware/HARDWARE_DESIGN.md`, `hardware/kicad/arcguard_s16.kicad_sch`, `hardware/kicad/arcguard_s16.net`, `hardware/enclosure/din_rail_2module_spec.md` | 4 katman PCB, CAT III 300V 7.0 mm hava + 2 mm yarık, hibrit TRIAC + 40 A latching röle |
 | **SPICE AFE Modeli** | `hardware/spice/afe_arc_filter.cir`, `hardware/spice/run_spice_validation.py` | LF LPF `8495 Hz`, HF ark bandı `2.39–18.04 kHz`, 50 Hz bastırma `96.29 dB` |
 | **Malzeme Listesi** | `hardware/bom.csv` | Gerçek üretici parça kodları, 100 / 1k / 10k birim maliyet hesabı (`$23.25` @ 10k) |
 | **ESP32-S3 Firmware (C++17)** | `firmware/platformio.ini`, `firmware/include/*`, `firmware/src/*` | 40 kHz DMA, 1.–31. harmonik DFT, 512-nokta FFT, ark sınıflandırıcı, NILM ve hibrit kesici |
