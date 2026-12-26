@@ -1,7 +1,6 @@
 'use strict';
 
 (() => {
-  // === Localized Labels ===
   const REASON_TR = {
     NONE: 'Yok',
     SERIES_ARC: 'Seri Elektrik Arkı (IEC 62606)',
@@ -9,24 +8,30 @@
     RCD_EARTH_LEAKAGE: '30mA Toprak Kaçağı (IEC 61009)',
     OVERCURRENT_THERMAL: 'Termal Aşırı Akım (I²t)',
     SHORT_CIRCUIT_MAGNETIC: 'Manyetik Kısa Devre',
-    OVERVOLTAGE_SURGE: 'Şebeke Aşırı Gerilim (>258V)',
+    OVERVOLTAGE_SURGE: 'Yüksek Şebeke Gerilimi (>258V)',
     UNDERVOLTAGE_BROWNOUT: 'Düşük Gerilim Koruması',
-    MANUAL_REMOTE_OFF: 'Manuel / Uzaktan Açma',
-    SELF_TEST_TRIP: 'IEC 62606 Kendi Kendini Test'
+    MANUAL_REMOTE_OFF: 'Manuel Açma (OFF)',
+    SELF_TEST_TRIP: 'IEC 62606 Test Butonu'
   };
 
   const DIAG_TR = {
-    CLEAN_GRID: 'Temiz Şebeke',
+    CLEAN_GRID: 'Normal Hat',
     NO_LOAD_STANDBY: 'Yüksüz Bekleme',
-    IMMUNE_PHASE_DIMMER: 'TRIAC Dimmer Tanındı — Kesme Bastırıldı',
-    IMMUNE_BRUSHED_MOTOR: 'Fırçalı Motor Kıvılcımı Filtrelendi',
-    IMMUNE_SMPS_NONLINEAR: 'SMPS Harmonik Yükü — Güvenli',
-    PRE_ARC_LOOSE_TERMINAL: 'Gevşek Klemens Ön-Ark Uyarısı!',
-    SERIES_ARC_DETECTED: 'SERİ ELEKTRİK ARKI TESPİT EDİLDİ!',
-    PARALLEL_ARC_FLASHOVER: 'PARALEL ARK ATLAMASI TESPİT EDİLDİ!'
+    IMMUNE_PHASE_DIMMER: 'TRIAC Dimmer (Normal)',
+    IMMUNE_BRUSHED_MOTOR: 'Fırçalı Motor (Normal)',
+    IMMUNE_SMPS_NONLINEAR: 'SMPS Yükü (Normal)',
+    PRE_ARC_LOOSE_TERMINAL: 'Gevşek Klemens Uyarısı',
+    SERIES_ARC_DETECTED: 'Seri Ark Algılandı',
+    PARALLEL_ARC_FLASHOVER: 'Paralel Ark Algılandı'
   };
 
-  // === Client State ===
+  const CLASS_TR = {
+    NORMAL_SAFE: 'NORMAL',
+    LOOSE_TERMINAL_WARNING: 'KLEMENS UYARISI',
+    SERIES_ARC_FAULT: 'SERİ ARK',
+    PARALLEL_ARC_FAULT: 'PARALEL ARK'
+  };
+
   let latestFrame = null;
   let scopeFrozen = false;
   let incidents = [];
@@ -35,7 +40,6 @@
   let econVolume = 10000;
   let econMsrp = 89;
 
-  // === DOM Helpers ===
   const $ = (id) => document.getElementById(id);
 
   async function sendCommand(payload) {
@@ -50,7 +54,7 @@
     }
   }
 
-  // === Tab Navigation ===
+  // Tab navigation
   document.querySelectorAll('.tab-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = btn.dataset.tab;
@@ -63,7 +67,7 @@
     });
   });
 
-  // === Interactive DIN Twin & Controls ===
+  // Breaker & hardware unit controls
   const toggleBreaker = () => {
     if (!latestFrame) return;
     if (latestFrame.breaker.state === 'CLOSED') {
@@ -89,7 +93,6 @@
     $('btn-scope-freeze').textContent = scopeFrozen ? 'Devam Et' : 'Dondur';
   });
 
-  // Config inputs
   const pushConfig = () => {
     const sens = Number($('cfg-sens').value);
     $('cfg-sens-val').textContent = `${sens.toFixed(2)}×`;
@@ -107,7 +110,6 @@
     if (id === 'cfg-sens') $(id).addEventListener('input', pushConfig);
   });
 
-  // Fault Injection Buttons
   document.querySelectorAll('.fault-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const f = btn.dataset.fault;
@@ -115,7 +117,6 @@
       if (isActive) {
         sendCommand({ cmd: 'clear_fault' });
       } else {
-        // Auto-close breaker if tripped so user can immediately watch the newly injected fault!
         if (latestFrame && latestFrame.breaker.state !== 'CLOSED') {
           sendCommand({ cmd: 'close_breaker' });
           setTimeout(() => sendCommand({ cmd: 'set_fault', fault: f }), 80);
@@ -126,7 +127,6 @@
     });
   });
 
-  // Load Switch Buttons
   document.querySelectorAll('.load-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const loadKey = btn.dataset.load;
@@ -135,7 +135,7 @@
     });
   });
 
-  // === Oscilloscope Renderer (60fps crisp HiDPI Canvas) ===
+  // Oscilloscope Canvas (Classic Tektronix-style dark CRT screen)
   function drawOscilloscope(canvas, vArr, iArr, hfArr, opts = {}) {
     if (!canvas || !vArr || !iArr || !hfArr) return;
     const ctx = canvas.getContext('2d');
@@ -143,11 +143,10 @@
     const h = canvas.height;
     const midY = h / 2;
 
-    ctx.fillStyle = '#0a0d11';
+    ctx.fillStyle = '#0f1720';
     ctx.fillRect(0, 0, w, h);
 
-    // Subtle instrument graticule (10 horizontal divisions = 2ms/div, 6 vertical)
-    ctx.strokeStyle = '#19202b';
+    ctx.strokeStyle = '#1e2c3b';
     ctx.lineWidth = 1;
     for (let gx = 1; gx < 10; gx++) {
       const x = (gx / 10) * w;
@@ -163,8 +162,7 @@
       ctx.lineTo(w, y);
       ctx.stroke();
     }
-    // Zero axis
-    ctx.strokeStyle = '#2c3545';
+    ctx.strokeStyle = '#33465c';
     ctx.beginPath();
     ctx.moveTo(0, midY);
     ctx.lineTo(w, midY);
@@ -192,13 +190,12 @@
       ctx.stroke();
     };
 
-    if (showV) plotLine(vArr, maxV, 'rgba(56, 189, 248, 0.72)', 1.5);
-    if (showHf) plotLine(hfArr, peakHf, 'rgba(251, 113, 133, 0.88)', 1.35);
+    if (showV) plotLine(vArr, maxV, 'rgba(56, 189, 248, 0.80)', 1.5);
+    if (showHf) plotLine(hfArr, peakHf, 'rgba(251, 113, 133, 0.90)', 1.35);
     if (showI) plotLine(iArr, peakI, '#fbbf24', 2.2);
 
-    // Corner scale annotations
-    ctx.font = '11px "IBM Plex Mono", monospace';
-    ctx.fillStyle = '#687385';
+    ctx.font = '11px ui-monospace, Menlo, monospace';
+    ctx.fillStyle = '#94a3b8';
     ctx.fillText('2.0 ms/div · 40 kSPS', 10, 16);
     ctx.fillStyle = '#fbbf24';
     ctx.fillText(`I: ±${peakI.toFixed(1)}A`, w - 190, 16);
@@ -206,7 +203,7 @@
     ctx.fillText(`HF: ±${peakHf.toFixed(1)}A`, w - 96, 16);
   }
 
-  // === FFT Harmonic Spectrum Renderer (1..31st Harmonics) ===
+  // Harmonic Spectrum Canvas
   function drawHarmonics(harmonics) {
     const canvas = $('fft-canvas');
     if (!canvas || !harmonics || harmonics.length === 0) return;
@@ -217,11 +214,10 @@
     const padT = 18;
     const plotH = h - padB - padT;
 
-    ctx.fillStyle = '#0a0d11';
+    ctx.fillStyle = '#0f1720';
     ctx.fillRect(0, 0, w, h);
 
-    // IEEE 519 reference gridlines (25%, 50%, 75%, 100% of fundamental)
-    ctx.strokeStyle = '#19202b';
+    ctx.strokeStyle = '#1e2c3b';
     ctx.lineWidth = 1;
     [0.25, 0.5, 0.75].forEach((f) => {
       const y = padT + plotH * (1 - f);
@@ -232,7 +228,7 @@
     });
 
     const h1 = Math.max(0.25, harmonics[0]);
-    const count = Math.min(25, harmonics.length); // Display H1..H25 cleanly
+    const count = Math.min(25, harmonics.length);
     const stepW = (w - 20) / count;
 
     for (let k = 0; k < count; k++) {
@@ -242,52 +238,48 @@
       const y = padT + (plotH - barH);
 
       if (k === 0) ctx.fillStyle = '#38bdf8';
-      else if (k % 2 === 1 && pct > 0.08) ctx.fillStyle = '#fb7185'; // Even harmonic asymmetry!
-      else if (pct > 0.12) ctx.fillStyle = '#f59e0b';
-      else ctx.fillStyle = '#475569';
+      else if (k % 2 === 1 && pct > 0.08) ctx.fillStyle = '#fb7185';
+      else if (pct > 0.12) ctx.fillStyle = '#fbbf24';
+      else ctx.fillStyle = '#64748b';
 
       ctx.fillRect(x, y, Math.max(4, stepW - 5), barH);
 
-      if (k === 0 || (k + 1) % 2 === 1 && (k + 1) <= 15 || k + 1 === 25) {
-        ctx.fillStyle = '#687385';
-        ctx.font = '10px "IBM Plex Mono", monospace';
+      if (k === 0 || ((k + 1) % 2 === 1 && (k + 1) <= 15) || k + 1 === 25) {
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10px ui-monospace, Menlo, monospace';
         ctx.fillText(`H${k + 1}`, x, h - 7);
       }
     }
   }
 
-  // === Update DIN Hardware Digital Twin SVG ===
   function updateHardwareTwin(frame) {
     const { metrics: m, ai, breaker: b, config } = frame;
     const isClosed = b.state === 'CLOSED';
     const isTripped = b.state === 'TRIPPED_LOCKOUT';
     const isWarn = isClosed && ai.early_warning;
 
-    // Lever slides DOWN (+24px) when OPEN or TRIPPED
-    $('svg-lever-handle').setAttribute('transform', isClosed ? 'translate(0, 0)' : 'translate(0, 24)');
+    $('svg-lever-handle').setAttribute('transform', isClosed ? 'translate(0, 0)' : 'translate(0, 22)');
 
-    // Lightpipe color & status text
-    let color = '#10b981';
-    let word = 'ARMED';
-    if (isTripped) { color = '#ef4444'; word = 'TRIP!'; }
-    else if (!isClosed) { color = '#687385'; word = 'OPEN'; }
-    else if (isWarn) { color = '#f59e0b'; word = 'WARN'; }
+    let color = '#15803d';
+    let word = 'DEVREDE';
+    if (isTripped) { color = '#dc2626'; word = 'KESTİ'; }
+    else if (!isClosed) { color = '#64748b'; word = 'AÇIK'; }
+    else if (isWarn) { color = '#d97706'; word = 'UYARI'; }
 
     $('svg-lightpipe').setAttribute('fill', color);
     $('svg-status-word').setAttribute('fill', color);
     $('svg-status-word').textContent = word;
     $('svg-rating-label').textContent = `${config.curve} · 230V~ 50Hz · 30mA`;
 
-    // Live 0.91" OLED text
     if (isTripped) {
-      $('oled-line-1').textContent = `TRIP: ${b.last_trip_reason.slice(0, 11)}`;
-      $('oled-line-2').textContent = `${b.last_trip_latency_ms.toFixed(1)}ms | RESET?`;
+      $('oled-line-1').textContent = `KESME: ${b.last_trip_reason.slice(0, 10)}`;
+      $('oled-line-2').textContent = `${b.last_trip_latency_ms.toFixed(1)}ms | KUR?`;
     } else if (!isClosed) {
       $('oled-line-1').textContent = `${m.v_rms.toFixed(1)}V  DEVRE AÇIK`;
       $('oled-line-2').textContent = `0 W · İZOLE EDİLDİ`;
     } else {
       $('oled-line-1').textContent = `${m.v_rms.toFixed(1)}V  ${m.i_rms.toFixed(2).padStart(5, ' ')}A`;
-      $('oled-line-2').textContent = `${Math.round(m.p_active_w)}W · ARK:${Math.round(ai.arc_risk_score * 100)}%`;
+      $('oled-line-2').textContent = `${Math.round(m.p_active_w)}W · ARK: %${Math.round(ai.arc_risk_score * 100)}`;
     }
 
     $('stat-temp').textContent = `${b.estimated_temp_c.toFixed(1)} °C`;
@@ -296,31 +288,30 @@
     $('stat-arcless').textContent = String(b.arcless_cycles_saved);
   }
 
-  // === Update Alert Banner ===
   function updateAlertBanner(frame) {
     const banner = $('alert-banner');
     const { breaker: b, ai, nilm } = frame;
 
     if (b.state === 'TRIPPED_LOCKOUT') {
       banner.className = 'alert-banner danger';
-      $('alert-title').textContent = `HİBRİT KESİCİ ATTI (${b.last_trip_latency_ms.toFixed(1)} ms)`;
-      $('alert-desc').textContent = `${REASON_TR[b.last_trip_reason] || b.last_trip_reason} — Devre ark-sız olarak galvanik izole edildi ve Kara Kutu kaydı donduruldu.`;
+      $('alert-title').textContent = `KESİCİ DEVREYİ AÇTI (${b.last_trip_latency_ms.toFixed(1)} ms)`;
+      $('alert-desc').textContent = `${REASON_TR[b.last_trip_reason] || b.last_trip_reason} — Hat izole edildi ve kesme anı dalga formu kaydedildi.`;
       $('btn-banner-reset').classList.remove('hidden');
       return;
     }
 
     if (ai.early_warning) {
       banner.className = 'alert-banner warning';
-      $('alert-title').textContent = 'KESTİRİMCİ YANGIN ERKEN UYARISI';
-      $('alert-desc').textContent = 'Gevşek klemens / aralıklı mikro-ark tespit edildi. Yangına dönüşmeden önce klemens bağlantısını kontrol edin.';
+      $('alert-title').textContent = 'GEVŞEK KLEMENS UYARISI';
+      $('alert-desc').textContent = 'Hatta aralıklı mikro-ark tespit edildi. Bağlantı klemenslerinin kontrol edilmesi önerilir.';
       $('btn-banner-reset').classList.add('hidden');
       return;
     }
 
     if (nilm && nilm.motor_health_alert) {
       banner.className = 'alert-banner warning';
-      $('alert-title').textContent = 'NILM MOTOR SAĞLIK UYARISI';
-      $('alert-desc').textContent = 'Buzdolabı kompresöründe anormal reaktif akım ve kilitli rotor imzası tespit edildi.';
+      $('alert-title').textContent = 'MOTOR YÜK UYARISI';
+      $('alert-desc').textContent = 'Kompresör hattında normalin üzerinde reaktif akım ve sıkışma belirtisi görülüyor.';
       $('btn-banner-reset').classList.add('hidden');
       return;
     }
@@ -328,7 +319,6 @@
     banner.className = 'alert-banner hidden';
   }
 
-  // === Update NILM & Smart Panel Tab ===
   function updateEnergyTab(frame) {
     const { metrics: m, tariffs, nilm, panel_fleet: fleet, breaker: b, ai } = frame;
     if (tariffs) {
@@ -339,11 +329,10 @@
       $('en-co2').textContent = tariffs.co2_daily_kg.toFixed(2);
     }
 
-    // NILM appliance list
     const listEl = $('nilm-list');
     const apps = (nilm && nilm.appliances) ? nilm.appliances : [];
     if (apps.length === 0) {
-      listEl.innerHTML = '<p class="empty-state">Devrede aktif cihaz tespit edilmedi (devre açık veya yüksüz).</p>';
+      listEl.innerHTML = '<p class="empty-state">Devrede aktif yük algılanmadı (devre açık veya yüksüz).</p>';
     } else {
       const totalW = Math.max(1, apps.reduce((s, a) => s + a.watts, 0));
       listEl.innerHTML = apps.map((a) => {
@@ -351,26 +340,25 @@
         return `<div class="nilm-card ${a.anomaly ? 'anomaly' : ''}">
           <div class="nilm-top">
             <span class="nilm-name">${a.name}</span>
-            <span class="nilm-watts">${Math.round(a.watts)} W <small style="color:var(--text-muted);font-weight:400">(${share}%)</small></span>
+            <span class="nilm-watts">${Math.round(a.watts)} W <small style="color:var(--text-muted);font-weight:400">(%${share})</small></span>
           </div>
           <div class="bar-track"><div class="bar-fill ${a.anomaly ? 'crimson' : 'emerald'}" style="width:${share}%"></div></div>
           <div class="nilm-meta">
             <span>${a.note}</span>
-            <span>Güven: %${Math.round(a.confidence * 100)}</span>
+            <span>Eşleşme: %${Math.round(a.confidence * 100)}</span>
           </div>
         </div>`;
       }).join('');
     }
 
-    // 4-Channel Smart Distribution Board Fleet Table
     const ch1Status = b.state === 'CLOSED'
-      ? (ai.early_warning ? '<span class="pill warn">ERKEN UYARI</span>' : '<span class="pill safe">GÜVENLİ</span>')
+      ? (ai.early_warning ? '<span class="pill warn">UYARI</span>' : '<span class="pill safe">DEVREDE</span>')
       : '<span class="pill danger">KESTİ</span>';
 
     const rows = [
       `<tr>
         <td class="mono-meta"><strong>CH-01</strong></td>
-        <td><strong>Ana Priz &amp; Aydınlatma (Canlı)</strong></td>
+        <td><strong>Ana Priz &amp; Aydınlatma</strong></td>
         <td class="mono-meta">${frame.config.curve} AFDD+RCD</td>
         <td>${ch1Status}</td>
         <td class="mono-meta">${m.i_rms.toFixed(2)} A</td>
@@ -383,7 +371,7 @@
         <td class="mono-meta">${c.id}</td>
         <td>${c.name}</td>
         <td class="mono-meta">${c.rating}</td>
-        <td><span class="pill safe">GÜVENLİ</span></td>
+        <td><span class="pill safe">DEVREDE</span></td>
         <td class="mono-meta">${c.i_rms.toFixed(2)} A</td>
         <td class="mono-meta">${c.p_w} W</td>
         <td class="mono-meta">${c.temp_c.toFixed(1)} °C</td>
@@ -392,7 +380,6 @@
     $('fleet-tbody').innerHTML = rows.join('');
   }
 
-  // === Forensics Archive & Inspector ===
   function renderIncidentList() {
     $('incident-count').textContent = String(incidents.length);
     const listEl = $('incident-list');
@@ -406,7 +393,7 @@
           <span>#${inc.incident_id} · ${REASON_TR[inc.reason] || inc.reason}</span>
           <span class="pill danger">${inc.trip_time_ms.toFixed(1)} ms</span>
         </div>
-        <div class="inc-sub">${ts} · I_rms: ${inc.rms_current_a.toFixed(2)}A · I_pk: ${inc.peak_current_a.toFixed(1)}A · Ark: %${Math.round(inc.arc_confidence * 100)}</div>
+        <div class="inc-sub">${ts} · I_rms: ${inc.rms_current_a.toFixed(2)}A · Tepe: ${inc.peak_current_a.toFixed(1)}A · Ark: %${Math.round(inc.arc_confidence * 100)}</div>
       </button>`;
     }).join('');
 
@@ -424,7 +411,7 @@
     renderIncidentList();
     $('bb-detail-empty').classList.add('hidden');
     $('bb-detail-body').classList.remove('hidden');
-    $('bb-title').textContent = `Kara Kutu Kaydı #${inc.incident_id} — Kesme Anı`;
+    $('bb-title').textContent = `Olay Kaydı #${inc.incident_id} — Kesme Anı`;
 
     const link = $('bb-report-link');
     link.href = `/api/incidents/${inc.incident_id}/report`;
@@ -442,18 +429,16 @@
     drawOscilloscope($('bb-canvas'), inc.v, inc.i, inc.hf, { showV: true, showI: true, showHf: true });
   }
 
-  // === Apply Live Frame ===
   function applyFrame(frame) {
     latestFrame = frame;
     const { metrics: m, ai, breaker: b, waveform: wf } = frame;
 
-    // KPIs
     $('kpi-vrms').textContent = m.v_rms.toFixed(1);
     $('kpi-vmeta').textContent = `${m.frequency_hz.toFixed(1)} Hz · THD-V ${m.thd_v_pct.toFixed(1)}%`;
     $('kpi-irms').textContent = m.i_rms.toFixed(2);
     $('kpi-ipeak').textContent = `Tepe: ${m.i_peak.toFixed(1)} A`;
     $('kpi-power').textContent = String(Math.round(m.p_active_w));
-    $('kpi-pf').textContent = `cos φ: ${m.power_factor.toFixed(2)} · ${Math.round(m.q_reactive_var)} VAR`;
+    $('kpi-pf').textContent = `cos φ ${m.power_factor.toFixed(2)} · ${Math.round(m.q_reactive_var)} VAR`;
     $('kpi-rcd').textContent = m.rcd_ma.toFixed(1);
     $('kpi-rcd').className = m.rcd_ma >= 20 ? 'text-crimson' : '';
 
@@ -462,7 +447,6 @@
     $('kpi-arcrisk').className = riskPct >= 60 ? 'text-crimson' : (riskPct >= 25 ? 'text-amber' : 'text-emerald');
     $('kpi-aitag').textContent = DIAG_TR[ai.diagnostic_tag] || ai.diagnostic_tag;
 
-    // Button active states
     document.querySelectorAll('.fault-btn').forEach((btn) => {
       btn.classList.toggle('active', frame.fault === btn.dataset.fault);
     });
@@ -471,15 +455,13 @@
       btn.classList.toggle('active', Boolean(frame.loads && frame.loads[k]));
     });
 
-    // Scope & FFT
     if (!scopeFrozen && wf) {
       drawOscilloscope($('scope-canvas'), wf.v, wf.i, wf.hf);
     }
     $('thd-badge').textContent = `THD-I: ${m.thd_i_pct.toFixed(1)}%`;
     drawHarmonics(frame.harmonics);
 
-    // Edge-AI Bars & Features
-    $('ai-class-label').textContent = ai.predicted_class;
+    $('ai-class-label').textContent = CLASS_TR[ai.predicted_class] || ai.predicted_class;
     const setBar = (barId, valId, p) => {
       const pct = Math.round((p || 0) * 100);
       $(barId).style.width = `${pct}%`;
@@ -511,7 +493,6 @@
     }
   }
 
-  // === Hardware & Economics Tab Loader ===
   function updateEconomics() {
     if (!hwMeta) return;
     const b = hwMeta.business;
@@ -524,7 +505,7 @@
     $('ec-cogs').textContent = `$${cogs.toFixed(2)}`;
     $('ec-margin').textContent = `%${margin.toFixed(1)}`;
     $('ec-profit').textContent = `$${profit.toFixed(2)}`;
-    $('ec-adv').textContent = `%${Math.round(adv)} Daha Ucuz`;
+    $('ec-adv').textContent = `%${Math.round(adv)} Daha Ekonomik`;
   }
 
   document.querySelectorAll('.vol-btn').forEach((btn) => {
@@ -564,12 +545,11 @@
     }
   }
 
-  // === Connect Real-Time Telemetry Stream (SSE with Polling Fallback) ===
   function connectStream() {
     const es = new EventSource('/api/stream');
     es.onopen = () => {
       $('conn-dot').classList.add('live');
-      $('conn-label').textContent = 'Canlı 40 kHz';
+      $('conn-label').textContent = 'Bağlı · 40 kHz';
     };
     es.onmessage = (ev) => {
       try {
@@ -583,7 +563,6 @@
     };
   }
 
-  // Hydrate initial state + incidents + BOM immediately
   fetch('/api/state')
     .then((r) => r.json())
     .then((data) => {

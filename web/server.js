@@ -376,46 +376,46 @@ function generateIncidentReportHtml(inc) {
   }).join(' ');
 
   return `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
-<title>ArcGuard AI — Adli Arıza & Kara Kutu Raporu #${inc.incident_id}</title>
+<title>ArcGuard S16 — Kesme ve Arıza Kayıt Raporu #${inc.incident_id}</title>
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #111827; max-width: 820px; margin: 32px auto; padding: 0 20px; line-height: 1.5; }
-  .hdr { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #111827; padding-bottom: 12px; margin-bottom: 20px; }
-  .badge { background: #dc2626; color: #fff; padding: 4px 10px; font-weight: 700; font-size: 12px; letter-spacing: 0.05em; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #17212e; max-width: 820px; margin: 32px auto; padding: 0 20px; line-height: 1.5; }
+  .hdr { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #1e3a5f; padding-bottom: 12px; margin-bottom: 20px; }
+  .badge { background: #b91c1c; color: #fff; padding: 4px 10px; font-weight: 700; font-size: 12px; letter-spacing: 0.04em; border-radius: 3px; }
   .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0; }
-  .card { border: 1px solid #d1d5db; padding: 12px; background: #f9fafb; }
-  .lbl { font-size: 11px; color: #6b7280; text-transform: uppercase; letter-spacing: 0.04em; }
+  .card { border: 1px solid #cbd5e1; padding: 12px; background: #f8fafc; border-radius: 4px; }
+  .lbl { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.03em; }
   .val { font-size: 20px; font-weight: 700; font-family: monospace; margin-top: 4px; }
-  svg { width: 100%; background: #0f172a; border-radius: 4px; display: block; margin-top: 12px; }
-  .foot { margin-top: 28px; font-size: 12px; color: #4b5563; border-top: 1px solid #e5e7eb; padding-top: 12px; }
+  svg { width: 100%; background: #0f1720; border-radius: 4px; display: block; margin-top: 12px; }
+  .foot { margin-top: 28px; font-size: 12px; color: #475569; border-top: 1px solid #e2e8f0; padding-top: 12px; }
 </style></head><body>
 <div class="hdr">
-  <div><h1 style="margin:0;font-size:22px">ArcGuard AI — Kara Kutu Arıza Raporu #${inc.incident_id}</h1>
-  <div style="font-size:13px;color:#4b5563">IEC 62606 AFDD + IEC 61009 Tip-A RCD Adli Dalga Formu Kaydı</div></div>
+  <div><h1 style="margin:0;font-size:21px">ArcGuard S16 — Arıza ve Kesme Kayıt Raporu #${inc.incident_id}</h1>
+  <div style="font-size:13px;color:#475569">IEC 62606 AFDD + IEC 61009 Tip-A RCD Dalga Formu Kaydı</div></div>
   <span class="badge">${inc.reason}</span>
 </div>
 <p><strong>Tarih / Saat:</strong> ${inc.timestamp} &nbsp;|&nbsp; <strong>Devre:</strong> ${inc.circuit} &nbsp;|&nbsp; <strong>Kesme Süresi:</strong> ${inc.trip_time_ms.toFixed(1)} ms</p>
 <div class="grid">
   <div class="card"><div class="lbl">RMS Gerilim</div><div class="val">${inc.rms_voltage_v.toFixed(1)} V</div></div>
   <div class="card"><div class="lbl">RMS / Tepe Akım</div><div class="val">${inc.rms_current_a.toFixed(2)} / ${inc.peak_current_a.toFixed(1)} A</div></div>
-  <div class="card"><div class="lbl">Ark AI Güven</div><div class="val">${(inc.arc_confidence * 100).toFixed(1)}%</div></div>
-  <div class="card"><div class="lbl">Toprak Kaçağı</div><div class="val">${inc.rcd_ma.toFixed(1)} mA</div></div>
+  <div class="card"><div class="lbl">Ark Doğrulama</div><div class="val">${(inc.arc_confidence * 100).toFixed(1)}%</div></div>
+  <div class="card"><div class="lbl">Kaçak Akım</div><div class="val">${inc.rcd_ma.toFixed(1)} mA</div></div>
 </div>
-<h3>Kesme Anı Osiloskop Kaydı (40 kHz Örnekleme — 1 Tam Periyot / 20 ms)</h3>
+<h3>Kesme Anı Dalga Formu (40 kHz Örnekleme — 1 Tam Periyot / 20 ms)</h3>
 <svg viewBox="0 0 ${w} ${h}">
-  <line x1="0" y1="${h / 2}" x2="${w}" y2="${h / 2}" stroke="#334155" stroke-dasharray="4 4"/>
-  <polyline fill="none" stroke="#22d3ee" stroke-width="1.6" points="${poly(inc.v, maxV)}"/>
+  <line x1="0" y1="${h / 2}" x2="${w}" y2="${h / 2}" stroke="#33465c" stroke-dasharray="4 4"/>
+  <polyline fill="none" stroke="#38bdf8" stroke-width="1.6" points="${poly(inc.v, maxV)}"/>
   <polyline fill="none" stroke="#fbbf24" stroke-width="2.2" points="${poly(inc.i, maxI)}"/>
   <polyline fill="none" stroke="#fb7185" stroke-width="1.3" points="${poly(inc.hf, Math.max(1.5, maxI * 0.4))}"/>
 </svg>
-<p style="font-size:12px;color:#374151">Mavi: Şebeke Gerilimi V(t) &nbsp;|&nbsp; Sarı: Hat Akımı I(t) &nbsp;|&nbsp; Kırmızı: 2.4–18 kHz Yüksek Frekans Ark İmzası I_HF(t)</p>
-<h3>Fiziksel İmza Metrikleri</h3>
+<p style="font-size:12px;color:#334155">Mavi: Şebeke Gerilimi V(t) &nbsp;|&nbsp; Sarı: Hat Akımı I(t) &nbsp;|&nbsp; Kırmızı: 2.4–18 kHz Yüksek Frekans Bileşeni I_HF(t)</p>
+<h3>Ölçülen Sinyal Değerleri</h3>
 <ul>
-  <li><strong>Sıfır Geçiş Omuz Düzlüğü (Shoulder Flatness):</strong> ${(inc.shoulder_flatness * 100).toFixed(1)}%</li>
-  <li><strong>Periyotlar Arası Stokastik Kaos İndeksi:</strong> ${(inc.cycle_chaos * 100).toFixed(1)}%</li>
-  <li><strong>HF / Temel Akım Enerji Oranı:</strong> ${inc.hf_energy_ratio.toFixed(3)}</li>
-  <li><strong>Hibrit Kesici Aksiyonu:</strong> BTA41 TRIAC komütasyonu + HFE20-1 Latching Röle ark-sız galvanik izolasyon tamamlandı.</li>
+  <li><strong>Sıfır Geçiş Düzlüğü:</strong> ${(inc.shoulder_flatness * 100).toFixed(1)}%</li>
+  <li><strong>Periyotlar Arası Sapma:</strong> ${(inc.cycle_chaos * 100).toFixed(1)}%</li>
+  <li><strong>HF / Temel Akım Oranı:</strong> ${inc.hf_energy_ratio.toFixed(3)}</li>
+  <li><strong>Kesici İşlemi:</strong> BTA41 TRIAC komütasyonu ve HFE20-1 latching röle ile ark-sız galvanik izolasyon tamamlandı.</li>
 </ul>
-<div class="foot">Bu belge ArcGuard AI gömülü Kara Kutu belleğinden otomatik üretilmiştir. Sigorta ekspertiz ve elektrik tesisatı arıza tespiti için kullanılabilir.</div>
+<div class="foot">ArcGuard S16 olay belleğinden üretilmiştir. Tesisat arıza tespiti ve bakım kayıtları için saklanabilir.</div>
 </body></html>`;
 }
 

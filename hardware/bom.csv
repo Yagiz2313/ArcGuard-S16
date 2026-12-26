@@ -1,5 +1,5 @@
 RefDes,Category,PartDescription,Manufacturer,MPN,Package,Qty,UnitPrice_100_USD,UnitPrice_1k_USD,UnitPrice_10k_USD,Extended_10k_USD,Notes
-U1,MCU/Wireless,"ESP32-S3 Dual-Core 240MHz Wi-Fi/BLE 16MB Flash 8MB PSRAM",Espressif,ESP32-S3-WROOM-1-N16R8,Module,1,3.95,3.25,2.75,2.75,"Core 1 DSP/Edge-AI, Core 0 Cloud/OTA"
+U1,MCU/Wireless,"ESP32-S3 Dual-Core 240MHz Wi-Fi/BLE 16MB Flash 8MB PSRAM",Espressif,ESP32-S3-WROOM-1-N16R8,Module,1,3.95,3.25,2.75,2.75,"Core 1 40kHz DSP/AFDD, Core 0 Telemetry/OTA"
 U2,Isolated_AFE,"Reinforced Isolated Amplifier +/-250mV Fixed Gain 8.2 (5kVrms)",Texas Instruments,AMC1301DWVR,SOIC-8-Wide,1,2.65,1.95,1.48,1.48,"CAT III 300V isolated mains voltage sensing"
 U3,Analog_OpAmp,"Dual Low-Noise Precision Rail-to-Rail Op-Amp 5.5MHz 5uV Offset",Texas Instruments,OPA2376AIDGKR,VSSOP-8,2,1.65,1.22,0.88,1.76,"LF/HF AFE filters + RCD transimpedance amp"
 U4,Power_SMPS,"Isolated AC-DC Converter 85-305VAC to 12VDC 5W (4kVrms)",Mornsun,LS05-13B12R3,SIP-7,1,2.80,2.15,1.65,1.65,"Powers latching relay coil + buck input"

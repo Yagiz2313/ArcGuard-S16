@@ -1,4 +1,4 @@
-# ArcGuard AI — Mekanik & 2-Modül DIN Rayı Kutu Tasarımı (IEC 60715)
+# ArcGuard S16 — Mekanik ve 2-Modül DIN Rayı Kutu Tasarımı (IEC 60715)
 
 - **Standart Form Faktörü:** 2-Modül (2TE) DIN 43880 / EN 60715 (35 mm şapka rayına tırnaklı montaj)
 - **Dış Boyutlar:** Genişlik **36.0 mm** × Yükseklik **90.0 mm** × Derinlik **66.0 mm** (standart ev/endüstriyel sigorta panolarına 1:1 uyumlu, mevcut sigorta kutusunu değiştirmeden tak-çalıştır!)

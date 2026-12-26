@@ -5,7 +5,7 @@
   (uuid "b8f4c12a-77a1-4c9b-9d12-100000000001")
   (paper "A3")
   (title_block
-    (title "ArcGuard AI - Smart AFDD + RCD + Energy Analyzer (2-Module DIN)")
+    (title "ArcGuard S16 - Smart AFDD + Type-A RCD + Energy Analyzer (2-Module DIN)")
     (date "2026-12-26")
     (rev "1.0")
     (company "ArcGuard Energy Technologies")

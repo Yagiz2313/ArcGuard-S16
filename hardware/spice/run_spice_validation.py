@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ArcGuard AI — Analog Front-End (AFE) SPICE Circuit Analytical Validator
+ArcGuard S16 — Analog Front-End (AFE) SPICE Circuit Analytical Validator
 Computes exact complex frequency response H(jw) for the component values in
 hardware/spice/afe_arc_filter.cir and verifies IEC 62606 SNR & ADC headroom.
 """
@@ -70,7 +70,7 @@ def db(val: float) -> float:
 
 def main() -> None:
     print("=" * 74)
-    print("  ArcGuard AI — SPICE AFE Frequency Response & Headroom Verification")
+    print("  ArcGuard S16 — SPICE AFE Frequency Response & Headroom Verification")
     print("=" * 74)
 
     # Cutoff frequencies

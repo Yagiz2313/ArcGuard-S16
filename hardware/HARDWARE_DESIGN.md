@@ -1,8 +1,8 @@
-# ArcGuard AI — Donanım Mimarisi & Elektrik-Elektronik Tasarım Dokümanı (Rev 1.0)
+# ArcGuard S16 — Donanım Mimarisi ve Elektrik-Elektronik Tasarım Dokümanı (Rev 1.0)
 
-**Ürün Adı:** ArcGuard AI-16B / AI-16C (2-Modül DIN Rayı Akıllı AFDD + RCD + Enerji Analizörü)  
+**Ürün Kodu:** ArcGuard S16-B / S16-C (2-Modül DIN Rayı AFDD + Tip-A RCD + Enerji Analizörü)  
 **Hedef Standartlar:** IEC 62606 (AFDD), IEC 60898-1 (MCB), IEC 61009-1 (RCBO Tip A), IEC 60664-1 (CAT III 300V İzolasyon), CE (LVD 2014/35/EU & EMC 2014/30/EU)  
-**Nominal Çalışma:** 230 V AC (±15%, 195–265 V), 50/60 Hz, Maks. Sürekli Akım 16 A (32 A versiyon opsiyonel)
+**Nominal Çalışma:** 230 V AC (±15%, 195–265 V), 50/60 Hz, Maks. Sürekli Akım 16 A (32 A opsiyon)
 
 ---
 
@@ -24,7 +24,7 @@
                                    ═══ 6.4 mm Hava/Yüzey İzolasyon Yarığı (PCB Slot) ═══
                          DÜŞÜK GERİLİM / DİJİTAL BÖLGE (3.3V SELV)
  ┌──────────────────────────────────────────────────────────────────────────────────────────┐
- │  [LF AFE Kanalı]  CT1 ──► Burden 10Ω ──► 2. Derece Sallen-Key LPF (fc=8.5kHz) ──► ADC_I  │
+ │  [LF AFE Kanalı]  CT1 ──► Burden 20Ω ──► 2. Derece Sallen-Key LPF (fc=8.5kHz) ──► ADC_I  │
  │  [HF Ark Kanalı]  CT1 ──► Aktif HPF (fc=2.4kHz, 40dB/dec) ──► Kazanç + Zarf ───► ADC_HF  │
  │  [Gerilim Kanalı] AMC1301 Diff Out ──► Diferansiyel-Tek Uçlu Op-Amp (OPA2376) ─► ADC_V   │
  │  [Kaçak Kanalı]   ZCT Toroid ──► Hassas Transimpedans Amfi (0-100mA) ──────────► ADC_RCD │
@@ -32,7 +32,7 @@
  │                                                                                          │
  │                  ┌──────────────────────────────────────────────┐                        │
  │                  │          ESP32-S3-WROOM-1 (N16R8)            │                        │
- │                  │  Core 1: 40 kHz DMA ADC + FFT + Edge-AI MLP  │◄──► OLED / LED / TEST  │
+ │                  │  Core 1: 40 kHz DMA ADC + FFT + Ark Analizi  │◄──► OLED / LED / TEST  │
  │                  │  Core 0: Wi-Fi 2.4GHz / BLE / MQTT / TLS OTA │◄──► RS-485 Modbus Ops. │
  │                  └──────────────────────────────────────────────┘                        │
  └──────────────────────────────────────────────────────────────────────────────────────────┘
@@ -77,7 +77,7 @@ Seri elektrik arkları 2.5 A gibi düşük akımlarda bile oluşabilirken, motor
 
 Klasik mekanik röleler 16 A endüktif yük altında açıldığında kontaklarda kıvılcım oluşur ve 5.000–10.000 çevrimde kontaklar kaynar. Öte yandan tek başına TRIAC/MOSFET kullanmak, kapalı durumda **galvanik izolasyon sağlamadığı** için IEC 62606 / IEC 60898 standartlarından geçemez.
 
-**ArcGuard AI Çift Aşamalı Hibrit Kesici:**
+**ArcGuard S16 Çift Aşamalı Hibrit Kesici:**
 1. **Normal İletim Modu:** Yalnızca 40 A yüksek güçlü **Latching Röle** (`Omron G9KA-1A-E` veya `Hongfa HFE20-1`, kontak direnci $R_{on} \le 1.5\text{ m}\Omega$) kapalıdır.
    - 16 A sürekli akımda güç kaybı: $P_{loss} = I^2 R_{on} = 16^2 \times 0.0015 = 0.384\text{ W}$! (Isınma neredeyse sıfır, soğutucu gerekmez, bobin sürekli enerji çekmez!)
 2. **Arıza/Ark Tespit Edildiğinde Kesme Dizisi ($t = 0\text{ ms}$):**

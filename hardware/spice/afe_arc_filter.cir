@@ -1,4 +1,4 @@
-* ArcGuard AI - Dual-Path Current AFE & HF Arc Signature Filter + Hybrid Breaker Snubber
+* ArcGuard S16 - Dual-Path Current AFE & HF Arc Signature Filter + Hybrid Breaker Snubber
 * SPICE Netlist (ngspice / LTspice compatible)
 * Rev 1.0 - IEC 62606 AFDD Analog Front-End Verification
 *
@@ -12,7 +12,7 @@
 *   4) Isolated Mains Voltage Divider feeding AMC1301 (+424 Vpk -> +216 mVpk)
 *   5) Hybrid Breaker RC Snubber across BTA41-800BRG TRIAC (47 Ohm + 100 nF X2)
 
-.title ArcGuard AI Analog Front-End & Hybrid Snubber SPICE Model
+.title ArcGuard S16 Analog Front-End & Hybrid Snubber SPICE Model
 
 * === Power Rails (SELV Analog) ===
 V3V3    VCC_A   0       DC 3.3

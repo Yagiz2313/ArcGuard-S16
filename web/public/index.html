@@ -3,31 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ArcGuard AI — Akıllı Ark Önleyici (AFDD) &amp; Enerji Analizörü</title>
-  <meta name="description" content="IEC 62606 uyumlu yapay zekalı akıllı sigorta, hibrit ark-sız kesici, Tip-A RCD ve gerçek zamanlı 40 kHz enerji analizörü kontrol merkezi." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='6' fill='%23131820'/%3E%3Cpath d='M15.5 5.5L8.5 15h5.2l-1.8 7.5L19.5 13h-5.2l1.2-7.5z' fill='%2310b981'/%3E%3C/svg%3E" />
+  <title>ArcGuard S16 — Ark Koruma Rölesi (AFDD) &amp; Enerji İzleme</title>
+  <meta name="description" content="IEC 62606 uyumlu ark koruma rölesi, Tip-A kaçak akım korumalı hibrit kesici ve 40 kHz şebeke analiz paneli." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='5' fill='%231e3a5f'/%3E%3Cpath d='M15.5 5.5L8.5 15h5.2l-1.8 7.5L19.5 13h-5.2l1.2-7.5z' fill='%23ffffff'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
       <div class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 28 28" width="24" height="24" fill="none">
-          <rect x="2" y="2" width="24" height="24" rx="4" stroke="currentColor" stroke-width="1.8" />
-          <path d="M15.5 6.5L9.5 15h4.8l-1.8 6.5L18.5 13h-4.8l1.8-6.5z" fill="currentColor" />
+        <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+          <path d="M15.6 4.5L8.2 15.2h5.2l-1.7 8.3L19.8 12.8h-5.2l1.0-8.3z" fill="currentColor" />
         </svg>
       </div>
       <div>
-        <h1 class="brand-title">ArcGuard AI</h1>
-        <p class="brand-sub">IEC 62606 Akıllı AFDD · Hibrit Kesici · 40 kHz Enerji Analizörü</p>
+        <h1 class="brand-title">ArcGuard S16</h1>
+        <p class="brand-sub">Ark Koruma Rölesi (IEC 62606) · Tip-A RCD · Şebeke Analizörü</p>
       </div>
     </div>
 
-    <nav class="tab-nav" aria-label="Ana bölümler">
-      <button id="tab-btn-live" class="tab-btn active" data-tab="live">Canlı Koruma &amp; Osiloskop</button>
-      <button id="tab-btn-energy" class="tab-btn" data-tab="energy">NILM Enerji &amp; Pano</button>
-      <button id="tab-btn-forensics" class="tab-btn" data-tab="forensics">Kara Kutu Kayıtları <span id="incident-count" class="count-badge">0</span></button>
-      <button id="tab-btn-hardware" class="tab-btn" data-tab="hardware">Donanım, BOM &amp; Ekonomi</button>
+    <nav class="tab-nav" aria-label="Ana menü">
+      <button id="tab-btn-live" class="tab-btn active" data-tab="live">Pano &amp; Osiloskop</button>
+      <button id="tab-btn-energy" class="tab-btn" data-tab="energy">Tüketim &amp; Yükler</button>
+      <button id="tab-btn-forensics" class="tab-btn" data-tab="forensics">Kesme Kayıtları <span id="incident-count" class="count-badge">0</span></button>
+      <button id="tab-btn-hardware" class="tab-btn" data-tab="hardware">Donanım &amp; Maliyet</button>
     </nav>
 
     <div class="topbar-status">
@@ -35,108 +34,112 @@
         <span id="conn-dot" class="status-dot"></span>
         <span id="conn-label">Bağlanıyor</span>
       </div>
-      <div class="circuit-chip">CH-01 · 230V 50Hz</div>
+      <div class="circuit-chip">Hat CH-01 · 230V 50Hz</div>
     </div>
   </header>
 
-  <!-- Active Alert Banner (only shown on warning or trip) -->
+  <!-- Active Alert Banner -->
   <div id="alert-banner" class="alert-banner hidden" role="alert">
     <div class="alert-banner-left">
       <strong id="alert-title">UYARI</strong>
       <span id="alert-desc"></span>
     </div>
     <div class="alert-banner-actions">
-      <button id="btn-banner-reset" class="btn btn-primary btn-sm">Kesiciyi Kur (Reset)</button>
-      <button id="btn-banner-clear" class="btn btn-ghost btn-sm">Arızayı Temizle</button>
+      <button id="btn-banner-reset" class="btn btn-primary btn-sm">Kesiciyi Kur</button>
+      <button id="btn-banner-clear" class="btn btn-ghost btn-sm">Arızayı Kaldır</button>
     </div>
   </div>
 
   <main class="workspace">
-    <!-- ==================== TAB 1: LIVE PROTECTION & OSCILLOSCOPE ==================== -->
+    <!-- ==================== TAB 1: PANO & OSİLOSKOP ==================== -->
     <section id="tab-live" class="tab-panel active">
       <div class="live-layout">
-        <!-- LEFT COLUMN: DIN-RAIL HARDWARE DIGITAL TWIN + BREAKER CONTROLS -->
+        <!-- LEFT COLUMN: RAL 7035 DIN-RAIL BREAKER UNIT + PROTECTION SETTINGS -->
         <aside class="hardware-column">
           <div class="panel twin-panel">
             <div class="panel-header">
-              <h2>DIN-Rayı Donanım İkizi</h2>
-              <span class="mono-meta">2-Modül · 36mm</span>
+              <h2>Pano Modülü (CH-01)</h2>
+              <span class="mono-meta">2 Modül · 36 mm</span>
             </div>
 
-            <!-- Precision Interactive SVG CAD Digital Twin of ArcGuard AI-16B -->
+            <!-- Classic RAL 7035 European DIN-Rail Breaker Front View -->
             <div class="din-twin-wrap">
-              <svg id="din-twin-svg" viewBox="0 0 260 360" width="260" height="360" role="img" aria-label="ArcGuard AI 2-Modül DIN Rayı Akıllı Sigorta">
-                <!-- Brushed DIN Rail Behind Unit -->
-                <rect x="0" y="156" width="260" height="48" fill="#1e242d" />
-                <line x1="0" y1="162" x2="260" y2="162" stroke="#303846" stroke-width="2" />
-                <line x1="0" y1="198" x2="260" y2="198" stroke="#303846" stroke-width="2" />
+              <svg id="din-twin-svg" viewBox="0 0 260 364" width="260" height="364" role="img" aria-label="ArcGuard S16 2-Modül DIN Rayı Sigorta Modülü">
+                <!-- Brushed Aluminum 35mm DIN Rail Behind Module -->
+                <rect x="0" y="158" width="260" height="48" fill="#cbd3de" />
+                <line x1="0" y1="164" x2="260" y2="164" stroke="#9aa5b5" stroke-width="2" />
+                <line x1="0" y1="200" x2="260" y2="200" stroke="#9aa5b5" stroke-width="2" />
 
-                <!-- UL94 V-0 Polycarbonate Enclosure Body -->
-                <rect x="34" y="14" width="192" height="332" rx="8" fill="#191e26" stroke="#384152" stroke-width="2" />
-                <rect x="42" y="22" width="176" height="316" rx="4" fill="#141820" stroke="#252c38" stroke-width="1" />
+                <!-- RAL 7035 Flame-Retardant Polycarbonate Housing -->
+                <rect x="36" y="14" width="188" height="336" rx="6" fill="#e9edf2" stroke="#9ea9b8" stroke-width="1.8" />
+                <rect x="44" y="22" width="172" height="320" rx="3" fill="#f3f5f8" stroke="#cfd6e0" stroke-width="1" />
 
                 <!-- Top Brass Screw Terminals (L-IN / N-IN) -->
                 <g class="terminals-top">
-                  <rect x="64" y="28" width="44" height="30" rx="3" fill="#0d1015" stroke="#2d3544" />
-                  <circle cx="86" cy="43" r="10" fill="#8b7344" stroke="#b99e63" stroke-width="1.2" />
-                  <line x1="79" y1="43" x2="93" y2="43" stroke="#221c10" stroke-width="2.2" />
-                  <text x="86" y="70" text-anchor="middle" fill="#7d8899" font-family="IBM Plex Mono" font-size="9">L-IN</text>
+                  <rect x="64" y="28" width="44" height="30" rx="3" fill="#dce2ea" stroke="#a6b1c0" />
+                  <circle cx="86" cy="43" r="10" fill="#bfa161" stroke="#8f753d" stroke-width="1.2" />
+                  <line x1="79" y1="43" x2="93" y2="43" stroke="#473819" stroke-width="2.2" />
+                  <text x="86" y="71" text-anchor="middle" fill="#4b5563" font-family="ui-monospace, monospace" font-size="9" font-weight="600">1 · L-IN</text>
 
-                  <rect x="152" y="28" width="44" height="30" rx="3" fill="#0d1015" stroke="#2d3544" />
-                  <circle cx="174" cy="43" r="10" fill="#8b7344" stroke="#b99e63" stroke-width="1.2" />
-                  <line x1="167" y1="43" x2="181" y2="43" stroke="#221c10" stroke-width="2.2" />
-                  <text x="174" y="70" text-anchor="middle" fill="#7d8899" font-family="IBM Plex Mono" font-size="9">N-IN</text>
+                  <rect x="152" y="28" width="44" height="30" rx="3" fill="#dce2ea" stroke="#a6b1c0" />
+                  <circle cx="174" cy="43" r="10" fill="#bfa161" stroke="#8f753d" stroke-width="1.2" />
+                  <line x1="167" y1="43" x2="181" y2="43" stroke="#473819" stroke-width="2.2" />
+                  <text x="174" y="71" text-anchor="middle" fill="#4b5563" font-family="ui-monospace, monospace" font-size="9" font-weight="600">N · IN</text>
                 </g>
 
-                <!-- Laser-Etched Model Marking + RGB Status Lightpipe -->
-                <text x="54" y="92" fill="#e5e9f0" font-family="IBM Plex Sans" font-weight="700" font-size="13" letter-spacing="0.02em">ArcGuard AI</text>
-                <text id="svg-rating-label" x="54" y="105" fill="#7d8899" font-family="IBM Plex Mono" font-size="8.5">B16 · 230V~ 50Hz · 30mA</text>
-                <rect id="svg-lightpipe" x="178" y="83" width="28" height="8" rx="4" fill="#10b981" />
-                <text id="svg-status-word" x="192" y="104" text-anchor="middle" fill="#10b981" font-family="IBM Plex Mono" font-size="8" font-weight="600">ARMED</text>
+                <!-- Pad-Printed Industrial Front Plate Markings -->
+                <text x="54" y="93" fill="#16202c" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="13.5">ArcGuard S16</text>
+                <text id="svg-rating-label" x="54" y="106" fill="#526071" font-family="ui-monospace, monospace" font-size="8.5">B16 · 230V~ 50Hz · 30mA</text>
 
-                <!-- Recessed 0.91" 128x32 Monochrome OLED Telemetry Strip -->
-                <rect x="52" y="114" width="156" height="46" rx="4" fill="#080b0f" stroke="#2b3444" stroke-width="1.5" />
-                <text id="oled-line-1" x="62" y="132" fill="#d8f3ff" font-family="IBM Plex Mono" font-size="12" font-weight="600">230.0V   0.00A</text>
-                <text id="oled-line-2" x="62" y="149" fill="#8ad8ff" font-family="IBM Plex Mono" font-size="10.5">0 W  ·  ARK: 0%</text>
+                <!-- Status LED Lightpipe Window -->
+                <rect x="176" y="81" width="30" height="10" rx="5" fill="#d3dae3" stroke="#aeb8c6" stroke-width="0.8" />
+                <rect id="svg-lightpipe" x="178" y="83" width="26" height="6" rx="3" fill="#15803d" />
+                <text id="svg-status-word" x="191" y="104" text-anchor="middle" fill="#15803d" font-family="ui-monospace, monospace" font-size="8" font-weight="700">DEVREDE</text>
 
-                <!-- Interactive Breaker Toggle Lever Assembly -->
+                <!-- Recessed High-Contrast 0.91" OLED Telemetry Strip -->
+                <rect x="52" y="114" width="156" height="44" rx="3" fill="#101820" stroke="#6c788a" stroke-width="1.4" />
+                <text id="oled-line-1" x="62" y="132" fill="#e2f4ff" font-family="ui-monospace, monospace" font-size="12" font-weight="600">230.0V   0.00A</text>
+                <text id="oled-line-2" x="62" y="149" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="10.5">0 W  ·  ARK: %0</text>
+
+                <!-- Interactive Mechanical Toggle Lever Assembly -->
                 <g id="svg-toggle-group" class="svg-clickable" tabindex="0" role="button" aria-label="Kesici mandalını aç veya kapat">
-                  <text x="130" y="172" text-anchor="middle" fill="#9aa5b5" font-family="ui-monospace, monospace" font-size="8.5" font-weight="600">I · ON (KAPALI)</text>
-                  <rect x="68" y="177" width="124" height="58" rx="5" fill="#0c0f14" stroke="#2d3646" stroke-width="1.2" />
-                  <!-- Moving Lever Handle -->
+                  <text x="130" y="172" text-anchor="middle" fill="#334155" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">I · ON (KAPALI)</text>
+                  <rect x="68" y="177" width="124" height="58" rx="4" fill="#cfd6e0" stroke="#96a2b2" stroke-width="1.2" />
+                  <rect x="74" y="182" width="112" height="48" rx="3" fill="#232c38" />
+                  <!-- Sliding Charcoal Switch Handle -->
                   <g id="svg-lever-handle" transform="translate(0, 0)">
-                    <rect x="78" y="182" width="104" height="24" rx="4" fill="#2a3240" stroke="#5c6c84" stroke-width="1.4" />
-                    <line x1="94" y1="194" x2="166" y2="194" stroke="#9aa5b5" stroke-width="1.6" />
+                    <rect x="78" y="184" width="104" height="22" rx="3" fill="#3b4759" stroke="#1e2530" stroke-width="1.2" />
+                    <line x1="94" y1="195" x2="166" y2="195" stroke="#cbd5e1" stroke-width="1.6" />
                   </g>
-                  <text x="130" y="246" text-anchor="middle" fill="#9aa5b5" font-family="ui-monospace, monospace" font-size="8.5" font-weight="600">O · OFF (AÇIK)</text>
+                  <text x="130" y="247" text-anchor="middle" fill="#334155" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">O · OFF (AÇIK)</text>
                 </g>
 
-                <!-- IEC 62606 Mandatory Self-Test Tactile Button -->
+                <!-- IEC 62606 Mandatory Front Test Pushbutton -->
                 <g id="svg-test-btn" class="svg-clickable" tabindex="0" role="button" aria-label="IEC 62606 Test Butonu">
-                  <rect x="54" y="250" width="76" height="26" rx="4" fill="#2b2416" stroke="#d97706" stroke-width="1.2" />
-                  <text x="92" y="266" text-anchor="middle" fill="#fbbf24" font-family="IBM Plex Mono" font-size="10" font-weight="600">T · TEST</text>
+                  <rect x="54" y="255" width="76" height="25" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width="1.2" />
+                  <text x="92" y="271" text-anchor="middle" fill="#1c1917" font-family="ui-monospace, monospace" font-size="10" font-weight="700">T · TEST</text>
                 </g>
-                <text x="142" y="260" fill="#7d8899" font-family="IBM Plex Mono" font-size="8">IEC 62606 AFDD</text>
-                <text x="142" y="272" fill="#7d8899" font-family="IBM Plex Mono" font-size="8">Tip-A · 6kA</text>
+                <text x="140" y="265" fill="#475569" font-family="ui-monospace, monospace" font-size="8" font-weight="600">IEC 62606 AFDD</text>
+                <text x="140" y="277" fill="#64748b" font-family="ui-monospace, monospace" font-size="8">Tip-A · 6000A</text>
 
                 <!-- Bottom Brass Screw Terminals (L-OUT / N-OUT) -->
                 <g class="terminals-bottom">
-                  <text x="86" y="294" text-anchor="middle" fill="#7d8899" font-family="IBM Plex Mono" font-size="9">L-OUT</text>
-                  <rect x="64" y="300" width="44" height="30" rx="3" fill="#0d1015" stroke="#2d3544" />
-                  <circle cx="86" cy="315" r="10" fill="#8b7344" stroke="#b99e63" stroke-width="1.2" />
-                  <line x1="79" y1="315" x2="93" y2="315" stroke="#221c10" stroke-width="2.2" />
+                  <text x="86" y="298" text-anchor="middle" fill="#4b5563" font-family="ui-monospace, monospace" font-size="9" font-weight="600">2 · L-OUT</text>
+                  <rect x="64" y="304" width="44" height="30" rx="3" fill="#dce2ea" stroke="#a6b1c0" />
+                  <circle cx="86" cy="319" r="10" fill="#bfa161" stroke="#8f753d" stroke-width="1.2" />
+                  <line x1="79" y1="319" x2="93" y2="319" stroke="#473819" stroke-width="2.2" />
 
-                  <text x="174" y="294" text-anchor="middle" fill="#7d8899" font-family="IBM Plex Mono" font-size="9">N-OUT</text>
-                  <rect x="152" y="300" width="44" height="30" rx="3" fill="#0d1015" stroke="#2d3544" />
-                  <circle cx="174" cy="315" r="10" fill="#8b7344" stroke="#b99e63" stroke-width="1.2" />
-                  <line x1="167" y1="315" x2="181" y2="315" stroke="#221c10" stroke-width="2.2" />
+                  <text x="174" y="298" text-anchor="middle" fill="#4b5563" font-family="ui-monospace, monospace" font-size="9" font-weight="600">N · OUT</text>
+                  <rect x="152" y="304" width="44" height="30" rx="3" fill="#dce2ea" stroke="#a6b1c0" />
+                  <circle cx="174" cy="319" r="10" fill="#bfa161" stroke="#8f753d" stroke-width="1.2" />
+                  <line x1="167" y1="319" x2="181" y2="319" stroke="#473819" stroke-width="2.2" />
                 </g>
               </svg>
             </div>
 
             <div class="breaker-actions">
-              <button id="btn-close-breaker" class="btn btn-emerald">Devreyi Kapat / Kur</button>
-              <button id="btn-open-breaker" class="btn btn-ghost">Manuel Aç</button>
+              <button id="btn-close-breaker" class="btn btn-primary">Devreyi Kapat / Kur</button>
+              <button id="btn-open-breaker" class="btn btn-ghost">Aç (OFF)</button>
             </div>
 
             <div class="hw-stats-grid">
@@ -145,15 +148,15 @@
                 <span id="stat-temp" class="mini-val">34.0 °C</span>
               </div>
               <div class="mini-stat">
-                <span class="mini-label">Termal I²t Bellek</span>
+                <span class="mini-label">Termal I²t Yükü</span>
                 <span id="stat-i2t" class="mini-val">0.0 %</span>
               </div>
               <div class="mini-stat">
-                <span class="mini-label">Son Kesme Hızı</span>
+                <span class="mini-label">Son Kesme Süresi</span>
                 <span id="stat-latency" class="mini-val">—</span>
               </div>
               <div class="mini-stat">
-                <span class="mini-label">Ark-Sız Operasyon</span>
+                <span class="mini-label">Ark-Sız Kesme</span>
                 <span id="stat-arcless" class="mini-val">0</span>
               </div>
             </div>
@@ -161,31 +164,31 @@
 
           <div class="panel config-panel">
             <div class="panel-header">
-              <h2>Koruma Profili</h2>
-              <span class="mono-meta">Hibrit Kesici</span>
+              <h2>Koruma Ayarları</h2>
+              <span class="mono-meta">Hibrit Röle</span>
             </div>
             <div class="config-row">
-              <label for="cfg-curve">Sigorta Eğrisi</label>
+              <label for="cfg-curve">Açma Eğrisi</label>
               <select id="cfg-curve" class="select-input">
                 <option value="B16" selected>B16 (Konut · 5×In)</option>
-                <option value="C16">C16 (Endüstriyel · 8×In)</option>
+                <option value="C16">C16 (Motor/KOBİ · 8×In)</option>
               </select>
             </div>
             <div class="config-row">
-              <label for="cfg-afdd">AFDD Ark Koruması (IEC 62606)</label>
+              <label for="cfg-afdd">AFDD Ark Koruması</label>
               <input id="cfg-afdd" type="checkbox" class="toggle" checked />
             </div>
             <div class="config-row">
-              <label for="cfg-rcd">Tip-A Kaçak Akım (30 mA RCD)</label>
+              <label for="cfg-rcd">30 mA Tip-A Kaçak Akım</label>
               <input id="cfg-rcd" type="checkbox" class="toggle" checked />
             </div>
             <div class="config-row">
-              <label for="cfg-autotrip">Otomatik Hibrit Kesme</label>
+              <label for="cfg-autotrip">Otomatik Kesme Aktif</label>
               <input id="cfg-autotrip" type="checkbox" class="toggle" checked />
             </div>
             <div class="config-row stacked">
               <div class="slider-head">
-                <label for="cfg-sens">AFDD Hassasiyet Çarpanı</label>
+                <label for="cfg-sens">Ark Hassasiyet Katsayısı</label>
                 <span id="cfg-sens-val" class="mono-meta">1.00×</span>
               </div>
               <input id="cfg-sens" type="range" min="0.80" max="1.20" step="0.05" value="1.00" />
@@ -193,9 +196,8 @@
           </div>
         </aside>
 
-        <!-- MAIN COLUMN: METROLOGY, 40kHz OSCILLOSCOPE, FAULT LAB, SPECTRUM & AI -->
+        <!-- MAIN COLUMN: METROLOGY, OSCILLOSCOPE, TEST BENCH, SPECTRUM & SIGNATURE -->
         <div class="main-column">
-          <!-- Primary Metrology Strip -->
           <div class="kpi-strip">
             <div class="kpi-cell">
               <span class="kpi-label">Şebeke Gerilimi</span>
@@ -203,86 +205,86 @@
               <span id="kpi-vmeta" class="kpi-sub">50.0 Hz · THD-V 1.2%</span>
             </div>
             <div class="kpi-cell">
-              <span class="kpi-label">Hat Akımı (RMS / Tepe)</span>
+              <span class="kpi-label">Hat Akımı (RMS)</span>
               <div class="kpi-value"><span id="kpi-irms">0.00</span><span class="kpi-unit">A</span></div>
               <span id="kpi-ipeak" class="kpi-sub">Tepe: 0.0 A</span>
             </div>
             <div class="kpi-cell">
-              <span class="kpi-label">Aktif Güç &amp; cos φ</span>
+              <span class="kpi-label">Aktif Güç</span>
               <div class="kpi-value"><span id="kpi-power">0</span><span class="kpi-unit">W</span></div>
               <span id="kpi-pf" class="kpi-sub">cos φ: 1.00 · 0 VAR</span>
             </div>
             <div class="kpi-cell">
-              <span class="kpi-label">Toprak Kaçağı (ZCT)</span>
+              <span class="kpi-label">Kaçak Akım (ZCT)</span>
               <div class="kpi-value"><span id="kpi-rcd">0.3</span><span class="kpi-unit">mA</span></div>
-              <span id="kpi-rcd-sub" class="kpi-sub">Limit: 30 mA (&lt;40 ms)</span>
+              <span id="kpi-rcd-sub" class="kpi-sub">Eşik: 30 mA (&lt;40 ms)</span>
             </div>
             <div class="kpi-cell">
-              <span class="kpi-label">Yapay Zeka Ark Riski</span>
+              <span class="kpi-label">Ark Riski</span>
               <div class="kpi-value"><span id="kpi-arcrisk">0</span><span class="kpi-unit">%</span></div>
-              <span id="kpi-aitag" class="kpi-sub">Temiz Şebeke</span>
+              <span id="kpi-aitag" class="kpi-sub">Normal Hat</span>
             </div>
           </div>
 
-          <!-- Real-Time 40 kHz Oscilloscope -->
+          <!-- Real-Time 40 kHz Oscilloscope (Authentic Dark Instrument Screen inside Light Industrial Frame) -->
           <div class="panel scope-panel">
             <div class="panel-header">
               <div class="panel-title-group">
-                <h2>40 kHz Gerçek Zamanlı Şebeke &amp; Ark Osiloskobu</h2>
-                <span id="scope-engine-badge" class="mono-meta">50 Hz · 1 Periyot (20 ms)</span>
+                <h2>Gerçek Zamanlı Dalga Formu (40 kHz)</h2>
+                <span id="scope-engine-badge" class="mono-meta">50 Hz · 20 ms Pencere</span>
               </div>
               <div class="scope-controls">
-                <label class="trace-chip cyan"><input id="chk-trace-v" type="checkbox" checked /> V(t)</label>
-                <label class="trace-chip amber"><input id="chk-trace-i" type="checkbox" checked /> I(t)</label>
-                <label class="trace-chip coral"><input id="chk-trace-hf" type="checkbox" checked /> I_HF (2.4–18 kHz)</label>
+                <label class="trace-chip cyan"><input id="chk-trace-v" type="checkbox" checked /> Gerilim V(t)</label>
+                <label class="trace-chip amber"><input id="chk-trace-i" type="checkbox" checked /> Akım I(t)</label>
+                <label class="trace-chip coral"><input id="chk-trace-hf" type="checkbox" checked /> HF Bant (2.4–18 kHz)</label>
                 <button id="btn-scope-freeze" class="btn btn-ghost btn-xs">Dondur</button>
               </div>
             </div>
             <div class="canvas-box scope-box">
-              <canvas id="scope-canvas" width="900" height="270"></canvas>
+              <canvas id="scope-canvas" width="900" height="266"></canvas>
             </div>
           </div>
 
-          <!-- Hardware-in-the-Loop Fault Injection & False-Trip Immunity Lab -->
+          <!-- Interactive Test Bench -->
           <div class="panel lab-panel">
             <div class="panel-header">
-              <h2>Arıza Enjeksiyonu &amp; Sahte Tetikleme Bağışıklık Laboratuvarı</h2>
-              <button id="btn-clear-all-faults" class="btn btn-ghost btn-xs">Tüm Arızaları Temizle</button>
+              <h2>Test ve Senaryo Kontrolü</h2>
+              <button id="btn-clear-all-faults" class="btn btn-ghost btn-xs">Arızaları Temizle</button>
             </div>
 
             <div class="lab-section">
-              <div class="lab-section-label">1. Tehlikeli Arıza Enjeksiyonu (IEC 62606 / IEC 61009 Doğrulama)</div>
+              <div class="lab-section-label">Arıza Testleri (IEC 62606 / IEC 61009 Doğrulama Senaryoları)</div>
               <div class="fault-grid">
                 <button class="fault-btn warn" data-fault="LOOSE_TERMINAL">Gevşek Klemens<small>Ön-Ark · Erken Uyarı</small></button>
-                <button class="fault-btn danger" data-fault="SERIES_ARC_2_5A">Seri Ark 2.5A<small>IEC Limit ≤ 1000ms</small></button>
-                <button class="fault-btn danger" data-fault="SERIES_ARC_5A">Seri Ark 5.0A<small>IEC Limit ≤ 500ms</small></button>
-                <button class="fault-btn danger" data-fault="SERIES_ARC_10A">Seri Ark 10A<small>IEC Limit ≤ 250ms</small></button>
-                <button class="fault-btn danger" data-fault="PARALLEL_ARC">Paralel Ark 42A<small>Faz-Nötr ≤ 120ms</small></button>
-                <button class="fault-btn danger" data-fault="RCD_LEAKAGE">Toprak Kaçağı 38mA<small>Tip-A RCD ≤ 40ms</small></button>
-                <button class="fault-btn danger" data-fault="OVERVOLTAGE">Aşırı Gerilim 268V<small>Şebeke Dalgalanması</small></button>
+                <button class="fault-btn danger" data-fault="SERIES_ARC_2_5A">Seri Ark 2.5A<small>Limit ≤ 1000 ms</small></button>
+                <button class="fault-btn danger" data-fault="SERIES_ARC_5A">Seri Ark 5.0A<small>Limit ≤ 500 ms</small></button>
+                <button class="fault-btn danger" data-fault="SERIES_ARC_10A">Seri Ark 10A<small>Limit ≤ 250 ms</small></button>
+                <button class="fault-btn danger" data-fault="PARALLEL_ARC">Paralel Ark 42A<small>Faz-Nötr ≤ 120 ms</small></button>
+                <button class="fault-btn danger" data-fault="RCD_LEAKAGE">Kaçak Akım 38mA<small>Tip-A RCD ≤ 40 ms</small></button>
+                <button class="fault-btn danger" data-fault="OVERVOLTAGE">Yüksek Gerilim 268V<small>Şebeke Dalgalanması</small></button>
                 <button class="fault-btn danger" data-fault="OVERLOAD">Aşırı Yük 28A<small>B16 Termal I²t</small></button>
-                <button class="fault-btn warn" data-fault="COMPRESSOR_FAULT">Kompresör Sıkışması<small>NILM Bakım Uyarısı</small></button>
+                <button class="fault-btn warn" data-fault="COMPRESSOR_FAULT">Kompresör Sıkışması<small>Motor Arıza Uyarısı</small></button>
               </div>
             </div>
 
             <div class="lab-section">
-              <div class="lab-section-label">2. Devre Yükleri &amp; Sahte Alarm Bağışıklık Testleri (ArcGuard Bunlarda ASLA Kesmemeli)</div>
+              <div class="lab-section-label">Bağlı Ev / Ofis Yükleri (Hatalı Kesme Bağışıklık Kontrolü)</div>
               <div class="load-grid">
                 <button class="load-btn active" data-load="kettle">Kettle / Isıtıcı<small>1850 W · Omik</small></button>
                 <button class="load-btn active" data-load="fridge">Buzdolabı<small>220 W · Endüktif</small></button>
-                <button class="load-btn active" data-load="smps_pc">PC / Inverter SMPS<small>420 W · Yüksek THD</small></button>
-                <button class="load-btn immunity" data-load="triac_dimmer">TRIAC Dimmer<small>Sahte Alarm Testi</small></button>
-                <button class="load-btn immunity" data-load="vacuum_drill">Süpürge / Matkap<small>Fırça Kıvılcımı Testi</small></button>
-                <button class="load-btn" data-load="oven_ev">Fırın / EV Şarj<small>2400 W · Yüksek Akım</small></button>
+                <button class="load-btn active" data-load="smps_pc">Bilgisayar / SMPS<small>420 W · Doğrultucu</small></button>
+                <button class="load-btn immunity" data-load="triac_dimmer">TRIAC Dimmer<small>Faz Kesme Testi</small></button>
+                <button class="load-btn immunity" data-load="vacuum_drill">Süpürge / Matkap<small>Fırçalı Motor Testi</small></button>
+                <button class="load-btn" data-load="oven_ev">Fırın / EV Şarj<small>2400 W · Yüksek Yük</small></button>
               </div>
             </div>
           </div>
 
-          <!-- Bottom Analytical Split: FFT Harmonics + Edge-AI Feature Vector -->
+          <!-- Bottom Analytical Split -->
           <div class="analytics-split">
             <div class="panel">
               <div class="panel-header">
-                <h2>Harmonik Spektrum (1.–31. Harmonik)</h2>
+                <h2>Harmonik Spektrum (1.–25. Harmonik)</h2>
                 <span id="thd-badge" class="mono-meta">THD-I: 0.0%</span>
               </div>
               <div class="canvas-box fft-box">
@@ -292,18 +294,18 @@
 
             <div class="panel">
               <div class="panel-header">
-                <h2>Edge-AI Ark Sınıflandırıcı &amp; Fiziksel İmza</h2>
-                <span id="ai-class-label" class="mono-meta">NORMAL_SAFE</span>
+                <h2>Ark İmza Analizi</h2>
+                <span id="ai-class-label" class="mono-meta">NORMAL</span>
               </div>
 
               <div class="ai-probs">
                 <div class="bar-row">
-                  <span>Güvenli Yük / Bağışık</span>
+                  <span>Normal / Güvenli Yük</span>
                   <div class="bar-track"><div id="bar-normal" class="bar-fill emerald" style="width:100%"></div></div>
                   <span id="val-normal" class="mono-val">100%</span>
                 </div>
                 <div class="bar-row">
-                  <span>Gevşek Klemens (Ön-Ark)</span>
+                  <span>Gevşek Klemens</span>
                   <div class="bar-track"><div id="bar-loose" class="bar-fill amber" style="width:0%"></div></div>
                   <span id="val-loose" class="mono-val">0%</span>
                 </div>
@@ -320,12 +322,12 @@
               </div>
 
               <div class="feature-grid">
-                <div class="feat-item"><span>Omuz Düzlüğü</span><strong id="feat-shoulder">0%</strong></div>
-                <div class="feat-item"><span>Stokastik Kaos</span><strong id="feat-chaos">0%</strong></div>
-                <div class="feat-item"><span>HF Entropi</span><strong id="feat-entropy">0%</strong></div>
+                <div class="feat-item"><span>Sıfır Geçiş Düzlüğü</span><strong id="feat-shoulder">0%</strong></div>
+                <div class="feat-item"><span>Periyot Sapması</span><strong id="feat-chaos">0%</strong></div>
+                <div class="feat-item"><span>HF Bant Dağılımı</span><strong id="feat-entropy">0%</strong></div>
                 <div class="feat-item"><span>HF / Akım Oranı</span><strong id="feat-hfratio">0.00</strong></div>
                 <div class="feat-item"><span>di/dt Darbe</span><strong id="feat-didt">0%</strong></div>
-                <div class="feat-item"><span>IEC 62606 Kova</span><strong id="feat-bucket">0%</strong></div>
+                <div class="feat-item"><span>Kesme Eşiği</span><strong id="feat-bucket">0%</strong></div>
               </div>
             </div>
           </div>
@@ -333,53 +335,53 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: NILM ENERGY & SMART PANEL FLEET ==================== -->
+    <!-- ==================== TAB 2: TÜKETİM & YÜKLER ==================== -->
     <section id="tab-energy" class="tab-panel">
       <div class="energy-kpi-row">
         <div class="kpi-cell">
-          <span class="kpi-label">Anlık Tarife Maliyeti (EPDK Gündüz)</span>
+          <span class="kpi-label">Anlık Tüketim Tutarı (Gündüz)</span>
           <div class="kpi-value"><span id="en-hourly-try">0.00</span><span class="kpi-unit">TL/sa</span></div>
-          <span class="kpi-sub">Birim: 3.42 TL/kWh</span>
+          <span class="kpi-sub">EPDK birim: 3.42 TL/kWh</span>
         </div>
         <div class="kpi-cell">
-          <span class="kpi-label">Oturum Enerji Tüketimi</span>
+          <span class="kpi-label">Ölçülen Enerji</span>
           <div class="kpi-value"><span id="en-kwh">1.42</span><span class="kpi-unit">kWh</span></div>
           <span id="en-session-try" class="kpi-sub">3.68 TL</span>
         </div>
         <div class="kpi-cell">
-          <span class="kpi-label">Tahmini Aylık Fatura (Bu Hat)</span>
+          <span class="kpi-label">Aylık Tahmini Tutar</span>
           <div class="kpi-value"><span id="en-monthly-try">0</span><span class="kpi-unit">TL/ay</span></div>
-          <span class="kpi-sub">Yüksek kademe projeksiyonu</span>
+          <span class="kpi-sub">Bu devre projeksiyonu</span>
         </div>
         <div class="kpi-cell">
-          <span class="kpi-label">Günlük Karbon Ayak İzi</span>
+          <span class="kpi-label">Günlük Karbon Karşılığı</span>
           <div class="kpi-value"><span id="en-co2">0.00</span><span class="kpi-unit">kg CO₂</span></div>
-          <span class="kpi-sub">Türkiye şebeke faktörü (0.44)</span>
+          <span class="kpi-sub">Şebeke katsayısı: 0.44</span>
         </div>
       </div>
 
       <div class="two-col-grid">
         <div class="panel">
           <div class="panel-header">
-            <h2>NILM Canlı Cihaz Ayrıştırma (Tek Sensörle Cihaz Tanıma)</h2>
-            <span class="mono-meta">P / Q / H3-H5 İmza Analizi</span>
+            <h2>Yük Ayrıştırma (Tek Akım Trafosu ile Cihaz Tespiti)</h2>
+            <span class="mono-meta">Aktif/Reaktif + H3/H5</span>
           </div>
           <div id="nilm-list" class="nilm-list">
-            <p class="empty-msg">Aktif yük bekleniyor...</p>
+            <p class="empty-state">Devrede aktif yük bekleniyor.</p>
           </div>
         </div>
 
         <div class="panel">
           <div class="panel-header">
-            <h2>Akıllı Dağıtım Panosu Filosu (4 Kanallı DIN Rayı)</h2>
-            <span class="mono-meta">Ana Pano #TR-IST-01</span>
+            <h2>Dağıtım Panosu Hatları</h2>
+            <span class="mono-meta">Pano No: TR-IST-01</span>
           </div>
           <table class="data-table">
             <thead>
               <tr>
-                <th>Kanal</th>
-                <th>Hat Adı</th>
-                <th>Tip</th>
+                <th>Hat</th>
+                <th>Açıklama</th>
+                <th>Modül</th>
                 <th>Durum</th>
                 <th>Akım</th>
                 <th>Güç</th>
@@ -392,43 +394,43 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: BLACK-BOX TRIP FORENSICS ==================== -->
+    <!-- ==================== TAB 3: KESME KAYITLARI ==================== -->
     <section id="tab-forensics" class="tab-panel">
       <div class="forensics-layout">
         <div class="panel">
           <div class="panel-header">
-            <h2>Kara Kutu (Black-Box) Kesme Arşivi</h2>
-            <span class="mono-meta">Sigorta &amp; Arıza Analizi</span>
+            <h2>Arıza &amp; Kesme Arşivi</h2>
+            <span class="mono-meta">Otomatik Olay Kaydı</span>
           </div>
           <div id="incident-list" class="incident-list">
             <div class="empty-state">
-              <h3>Henüz kesme olayı kaydedilmedi</h3>
-              <p>Canlı Koruma sekmesinden bir <strong>Seri Ark</strong>, <strong>Paralel Ark</strong> veya <strong>Toprak Kaçağı</strong> senaryosu enjekte ettiğinizde, kesme anındaki 40 kHz dalga formu otomatik olarak burada dondurulur.</p>
+              <h3>Henüz kesme kaydı yok</h3>
+              <p>Pano &amp; Osiloskop sekmesinden bir <strong>Seri Ark</strong>, <strong>Paralel Ark</strong> veya <strong>Kaçak Akım</strong> testi başlattığınızda, kesme anındaki dalga formu otomatik olarak burada saklanır.</p>
             </div>
           </div>
         </div>
 
         <div class="panel">
           <div class="panel-header">
-            <h2 id="bb-title">Dondurulmuş Dalga Formu İnceleyici</h2>
-            <a id="bb-report-link" class="btn btn-primary btn-xs hidden" target="_blank" rel="noopener">Adli Raporu Aç (HTML / Yazdır)</a>
+            <h2 id="bb-title">Olay Dalga Formu Kaydı</h2>
+            <a id="bb-report-link" class="btn btn-primary btn-xs hidden" target="_blank" rel="noopener">Teknik Raporu Aç / Yazdır</a>
           </div>
           <div id="bb-detail-empty" class="empty-state">
-            <p>İncelemek için soldaki listeden bir Kara Kutu kaydı seçin.</p>
+            <p>Detayları incelemek için soldan bir kesme kaydı seçin.</p>
           </div>
           <div id="bb-detail-body" class="hidden">
             <div class="bb-meta-grid">
               <div class="mini-stat"><span class="mini-label">Kesme Nedeni</span><span id="bb-reason" class="mini-val">—</span></div>
               <div class="mini-stat"><span class="mini-label">Kesme Süresi</span><span id="bb-time" class="mini-val">—</span></div>
               <div class="mini-stat"><span class="mini-label">Tepe / RMS Akım</span><span id="bb-current" class="mini-val">—</span></div>
-              <div class="mini-stat"><span class="mini-label">Ark AI Güveni</span><span id="bb-conf" class="mini-val">—</span></div>
+              <div class="mini-stat"><span class="mini-label">Ark Doğrulama</span><span id="bb-conf" class="mini-val">—</span></div>
             </div>
             <div class="canvas-box scope-box">
               <canvas id="bb-canvas" width="760" height="240"></canvas>
             </div>
             <div class="bb-physics-notes">
-              <span>Omuz Düzlüğü: <strong id="bb-sh">0%</strong></span>
-              <span>Stokastik Kaos: <strong id="bb-chs">0%</strong></span>
+              <span>Sıfır Geçiş Düzlüğü: <strong id="bb-sh">0%</strong></span>
+              <span>Periyot Sapması: <strong id="bb-chs">0%</strong></span>
               <span>HF Oranı: <strong id="bb-hf">0.00</strong></span>
               <span>Kaçak Akım: <strong id="bb-rcd">0.0 mA</strong></span>
             </div>
@@ -437,38 +439,38 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: HARDWARE, BOM & STARTUP ECONOMICS ==================== -->
+    <!-- ==================== TAB 4: DONANIM & MALİYET ==================== -->
     <section id="tab-hardware" class="tab-panel">
       <div class="two-col-grid">
         <div class="panel">
           <div class="panel-header">
-            <h2>Doğrulanmış Donanım &amp; IEC 62606 Mühendislik Özeti</h2>
-            <span class="mono-meta">Rev 1.0 · Üretime Hazır</span>
+            <h2>Donanım Özellikleri ve Test Özeti</h2>
+            <span class="mono-meta">Rev 1.0</span>
           </div>
           <div class="spec-list">
-            <div class="spec-row"><span>Analog Ön Uç (LF Kanal)</span><strong>Sallen-Key LPF fc = 8495 Hz · 31. Harmonik ±0.006 dB</strong></div>
-            <div class="spec-row"><span>HF Ark Bandı Filtresi</span><strong>2.39 – 18.04 kHz · 50 Hz Bastırma 96.29 dB</strong></div>
+            <div class="spec-row"><span>Analog Akım Ölçümü (LF)</span><strong>Sallen-Key LPF fc = 8495 Hz · 31. Harmonik ±0.006 dB</strong></div>
+            <div class="spec-row"><span>Yüksek Frekans Ark Bandı</span><strong>2.39 – 18.04 kHz · 50 Hz Bastırma 96.29 dB</strong></div>
             <div class="spec-row"><span>Şebeke İzolasyonu</span><strong>TI AMC1301 (5 kVrms) · 7.0 mm Hava + 2 mm PCB Yarığı</strong></div>
-            <div class="spec-row"><span>Hibrit Ark-Sız Kesici</span><strong>BTA41-800BRG TRIAC + HFE20-1 40A Latching Röle (0.38W)</strong></div>
-            <div class="spec-row"><span>İşlemci &amp; Yapay Zeka</span><strong>ESP32-S3 Dual-Core · Core 1 40 kHz DSP + MLP (&lt;120 µs)</strong></div>
-            <div class="spec-row"><span>IEC 62606 Test Sonucu</span><strong class="text-emerald">14 / 14 PASS · Dimmer/Süpürge/SMPS 0 Sahte Kesme</strong></div>
+            <div class="spec-row"><span>Hibrit Kesici Katı</span><strong>BTA41-800BRG TRIAC + HFE20-1 40A Latching Röle (0.38W)</strong></div>
+            <div class="spec-row"><span>Denetleyici Mimari</span><strong>ESP32-S3 Çift Çekirdek · 40 kHz DMA + DSP (&lt;120 µs)</strong></div>
+            <div class="spec-row"><span>IEC 62606 Doğrulama</span><strong class="text-emerald">14 / 14 Geçti · Dimmer/Süpürge/SMPS 0 Hatalı Kesme</strong></div>
           </div>
         </div>
 
         <div class="panel">
           <div class="panel-header">
-            <h2>Ticari Ürün Birim Ekonomi Simülatörü</h2>
-            <span class="mono-meta">Hardware + SaaS</span>
+            <h2>Üretim Maliyeti ve Fiyatlandırma</h2>
+            <span class="mono-meta">Birim Hesabı</span>
           </div>
           <div class="econ-controls">
             <div class="vol-buttons" role="group" aria-label="Üretim adedi seçimi">
               <button class="vol-btn" data-vol="100">Pilot: 100 Adet</button>
-              <button class="vol-btn" data-vol="1000">Seri 1: 1.000 Adet</button>
-              <button class="vol-btn active" data-vol="10000">Ölçek: 10.000 Adet</button>
+              <button class="vol-btn" data-vol="1000">İlk Seri: 1.000 Adet</button>
+              <button class="vol-btn active" data-vol="10000">Seri Üretim: 10.000</button>
             </div>
             <div class="config-row stacked">
               <div class="slider-head">
-                <label for="msrp-slider">Hedef Satış Fiyatı (MSRP)</label>
+                <label for="msrp-slider">Öngörülen Satış Fiyatı</label>
                 <span id="msrp-val" class="mono-meta">$89</span>
               </div>
               <input id="msrp-slider" type="range" min="59" max="159" step="5" value="89" />
@@ -476,16 +478,16 @@
           </div>
           <div class="econ-kpi-grid">
             <div class="mini-stat"><span class="mini-label">Birim Üretim (COGS)</span><span id="ec-cogs" class="mini-val">$23.25</span></div>
-            <div class="mini-stat"><span class="mini-label">Brüt Donanım Marjı</span><span id="ec-margin" class="mini-val text-emerald">%73.9</span></div>
+            <div class="mini-stat"><span class="mini-label">Brüt Marj</span><span id="ec-margin" class="mini-val text-emerald">%73.9</span></div>
             <div class="mini-stat"><span class="mini-label">Birim Brüt Kâr</span><span id="ec-profit" class="mini-val">$65.75</span></div>
-            <div class="mini-stat"><span class="mini-label">Rakip Avantajı (225$)</span><span id="ec-adv" class="mini-val">%60 Daha Ucuz</span></div>
+            <div class="mini-stat"><span class="mini-label">Muadil Farkı ($225)</span><span id="ec-adv" class="mini-val">%60 Daha Ekonomik</span></div>
           </div>
         </div>
       </div>
 
       <div class="panel bom-panel">
         <div class="panel-header">
-          <h2>Üretim Malzeme Listesi (BOM — Gerçek Üretici Kodları)</h2>
+          <h2>Malzeme Listesi (BOM)</h2>
           <span class="mono-meta">hardware/bom.csv</span>
         </div>
         <div class="table-scroll">
@@ -493,9 +495,9 @@
             <thead>
               <tr>
                 <th>Ref</th>
-                <th>Kategori</th>
-                <th>Parça Açıklaması</th>
-                <th>Üretici / MPN</th>
+                <th>Grup</th>
+                <th>Parça Tanımı</th>
+                <th>Üretici / Kod</th>
                 <th>Adet</th>
                 <th>100 Ad. ($)</th>
                 <th>1k Ad. ($)</th>

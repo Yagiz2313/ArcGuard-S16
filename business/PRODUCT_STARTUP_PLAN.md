@@ -1,13 +1,13 @@
-# ArcGuard AI — Ticari Ürün & Startup MVP İş Planı
+# ArcGuard S16 — Ürünleşme, Maliyet ve Sertifikasyon Planı
 
-## 1. Çözülen Gerçek Pazar Problemi
-Türkiye'de ve Avrupa'da konut ve işyeri yangınlarının **%25–35'i elektrik tesisatı kaynaklıdır** (gevşek priz/buat klemensleri, mobilya altında ezilen kablolar, kemirgen hasarı, eskimiş alüminyum/bakır ekler).
-- **Klasik MCB (Otomatik Sigorta):** Yalnızca kısa devre ve uzun süreli aşırı akımda (16 A üzeri) atar. **3–8 A'lik seri elektrik arkı 2.500 °C kıvılcım üretip yangın çıkarırken klasik sigorta bunu normal bir kettle/ütü yükü sanır ve ASLA atmaz!**
-- **Klasik RCD (Kaçak Akım Rölesi):** Sadece faz-toprak kaçağını görür. Faz hattı üzerindeki seri ark veya faz-nötr paralel arkında $I_L = I_N$ olduğundan **ASLA atmaz!**
-- **Mevcut AFDD'ler (Siemens 5SV6 / Schneider Acti9 iARC):** Adet fiyatı **180–260 €** bandındadır, bulut/uygulama bağlantısı yoktur, enerji/cihaz analizi (NILM) yapmaz, gevşek klemensi yangın çıkmadan haftalar önce "erken uyarı" olarak bildirmez ve eski mekanik kesicileri nedeniyle ark altında kontak ömrü sınırlıdır.
+## 1. Hedeflenen Problem ve Pazar Boşluğu
+Konut ve işyeri elektrik yangınlarının önemli bir kısmı gevşek priz/buat klemensleri, mobilya altında ezilen kablolar ve yalıtım aşınmasından doğan elektrik arklarından kaynaklanır.
+- **Klasik MCB (Otomatik Sigorta):** Yalnızca kısa devre ve uzun süreli aşırı akımda (16 A üzeri) açar. 3–8 A seviyesindeki seri elektrik arkını normal yük gibi görür ve devreyi kesmez.
+- **Klasik RCD (Kaçak Akım Rölesi):** Yalnızca faz-toprak kaçağını algılar. Seri ark ve faz-nötr paralel arkında $I_L = I_N$ olduğundan tepki vermez.
+- **Mevcut AFDD Ürünleri (Siemens 5SV6 / Schneider Acti9 iARC):** Adet fiyatı **180–260 €** bandındadır; bulut/pano izleme, cihaz bazlı yük ayrıştırma ve gevşek klemens ön uyarısı sunmazlar.
 
-**ArcGuard AI Değer Önerisi:**
-Tek bir 2-modül DIN cihazında **AFDD (Ark Önleyici) + Tip-A RCD + Hibrit Ark-Sız Kesici + NILM Akıllı Enerji Analizörü + Bulut Erken Uyarı Sistemi** — üstelik rakiplerinin **yarı fiyatına ($89 MSRP)**!
+**ArcGuard S16 Yaklaşımı:**
+Tek bir 2-modül DIN gövdesinde **AFDD (IEC 62606) + Tip-A RCD + Hibrit Ark-Sız Kesici + 40 kHz Enerji Analizörü** özelliklerini **$89 hedef satış fiyatıyla** birleştirir.
 
 ---
 
@@ -42,6 +42,6 @@ Tek bir 2-modül DIN cihazında **AFDD (Ark Önleyici) + Tip-A RCD + Hibrit Ark-
 ---
 
 ## 4. Go-To-Market (İlk 1.000 Müşteri Stratejisi)
-1. **Sigorta Şirketleri (B2B2C Kanalı):** Konut ve KOBİ yangın poliçelerinde ArcGuard AI takılı binalara **%15–20 prim indirimi** → Müşteri cihaz parasını 1.5 yılda poliçe indiriminden çıkarır!
+1. **Sigorta Şirketleri (B2B2C Kanalı):** Konut ve KOBİ yangın poliçelerinde ArcGuard S16 takılı binalara **%15–20 prim indirimi** sunularak cihaz maliyetinin 1.5 yılda geri dönmesi hedeflenir.
 2. **Yüksek Riskli KOBİ'ler & Tarihi Yapılar:** Fırınlar, tekstil atölyeleri, veri/sunucu odaları, güneş enerjisi (PV) dağıtım panoları, EV şarj devreleri (yüksek sürekli akımda gevşeyen klemensler).
 3. **Elektrik Müteahhitleri & Akıllı Ev Projeleri:** Yeni lüks konut projelerinde standart pano opsiyonu ("Yangın Korumalı Akıllı Pano").
