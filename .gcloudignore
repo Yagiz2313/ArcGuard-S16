@@ -1,0 +1,15 @@
+.git/
+.env*
+.pio/
+.venv/
+venv/
+__pycache__/
+*.pyc
+firmware/build/test_arcguard_iec62606
+node_modules/.cache/
+.cache/
+.turbo/
+coverage/
+*.map
+*.d.ts
+*.tsbuildinfo

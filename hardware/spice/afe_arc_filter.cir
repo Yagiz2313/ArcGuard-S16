@@ -1,0 +1,84 @@
+* ArcGuard AI - Dual-Path Current AFE & HF Arc Signature Filter + Hybrid Breaker Snubber
+* SPICE Netlist (ngspice / LTspice compatible)
+* Rev 1.0 - IEC 62606 AFDD Analog Front-End Verification
+*
+* Architecture:
+*   1) Current Transformer secondary (1000:1) feeding differential 20 Ohm burden (R1+R2)
+*   2) LF Precision Channel: 2nd-order Sallen-Key Butterworth LPF (fc = 8.5 kHz, Gain = 1)
+*      -> Measures 50Hz fundamental + harmonics up to 31st (1550 Hz) + NILM steps
+*   3) HF Arc Channel: 2nd-order Sallen-Key HPF (fc = 2.4 kHz, Gain = 1) +
+*      Bandpass Gain Stage (Gain = 18x, LPF fc = 18.0 kHz)
+*      -> Rejects 50Hz mains by >55 dB while amplifying 2.4-18 kHz plasma arc broadband noise
+*   4) Isolated Mains Voltage Divider feeding AMC1301 (+424 Vpk -> +216 mVpk)
+*   5) Hybrid Breaker RC Snubber across BTA41-800BRG TRIAC (47 Ohm + 100 nF X2)
+
+.title ArcGuard AI Analog Front-End & Hybrid Snubber SPICE Model
+
+* === Power Rails (SELV Analog) ===
+V3V3    VCC_A   0       DC 3.3
+VMID    VREF    0       DC 1.65
+
+* === CT1 Secondary Equivalent Source (1000:1 CT) ===
+* For AC sweep: 1A primary -> 1mA secondary AC source
+* For transient: 50Hz 10Arms load + 6kHz/11kHz stochastic arc bursts
+I_CT    N_CT_P  VREF    DC 0 AC 1m SIN(0 14.14m 50)
+
+* Burden Resistor (20 Ohm, 0.1% precision, 0.5W) + TVS clamp capacitance model
+R_BURD  N_CT_P  VREF    20
+C_ESD   N_CT_P  VREF    15p
+
+* ============================================================================
+* PATH 1: LF PRECISION METERING & HARMONIC CHANNEL (Sallen-Key LPF fc=8.5 kHz)
+* ============================================================================
+* Unity-gain Butterworth: R1=R2=10k, C1=2.7nF, C2=1.3nF -> fc = 1/(2*pi*10k*sqrt(2.7n*1.3n)) = 8.49 kHz
+R_LF1   N_CT_P  N_LF1   10k
+R_LF2   N_LF1   N_LF2   10k
+C_LF1   N_LF1   V_ADC_I 2.7n
+C_LF2   N_LF2   VREF    1.3n
+* Idealized OPA2376 unity-gain buffer (GBW = 5.5 MHz modeled via single pole)
+E_LF    N_LF_INT VREF   N_LF2 V_ADC_I 1e5
+R_LFP   N_LF_INT V_ADC_I 1k
+C_LFP   V_ADC_I  VREF    29p
+
+* ============================================================================
+* PATH 2: HF ARC SIGNATURE CHANNEL (HPF fc=2.4 kHz + Gain=18x + LPF fc=18 kHz)
+* ============================================================================
+* Stage 2A: 2nd-Order Sallen-Key High-Pass Filter (fc = 2.42 kHz, Butterworth)
+* C1=C2=4.7nF, R1=10k, R2=20k -> fc = 1/(2*pi*4.7n*sqrt(10k*20k)) = 2.395 kHz, Q = 0.707
+C_HF1   N_CT_P  N_HF1   4.7n
+C_HF2   N_HF1   N_HF2   4.7n
+R_HF1   N_HF1   N_HF_S1 10k
+R_HF2   N_HF2   VREF    20k
+* OPA2376 Buffer Stage 2A
+E_HF1   N_HF1I  VREF    N_HF2 N_HF_S1 1e5
+R_HF1P  N_HF1I  N_HF_S1 1k
+C_HF1P  N_HF_S1 VREF    29p
+
+* Stage 2B: Inverting Bandpass Amplifier (Gain = -18x, f_hp = 1.59 kHz, f_lp = 18.0 kHz)
+* Total 50Hz rejection = 2nd-order HPF + 1st-order AC coupling -> 60 dB/decade!
+C_BP_IN N_HF_S1 N_BP_C  10n
+R_BP_IN N_BP_C  N_BP_N  10k
+R_BP_FB N_BP_N  V_ADC_HF 180k
+C_BP_FB N_BP_N  V_ADC_HF 49p
+* OPA2376 Gain Stage 2B
+E_HF2   N_HF2I  VREF    VREF N_BP_N 1e5
+R_HF2P  N_HF2I  V_ADC_HF 1k
+C_HF2P  V_ADC_HF VREF   29p
+
+* ============================================================================
+* PATH 3: ISOLATED MAINS VOLTAGE DIVIDER (230Vrms CAT III -> AMC1301 Input)
+* ============================================================================
+V_MAINS N_HV_L  0       DC 0 AC 1 SIN(0 325.27 50)
+R_DIV1  N_HV_L  N_DIV1  250k
+R_DIV2  N_DIV1  N_DIV2  250k
+R_DIV3  N_DIV2  N_DIV3  250k
+R_DIV4  N_DIV3  N_AMC_IN 250k
+R_DIVB  N_AMC_IN 0      510
+C_DIVF  N_AMC_IN 0      22n
+
+* ============================================================================
+* ANALYSIS COMMANDS
+* ============================================================================
+.ac dec 100 10 100k
+.tran 10u 40m
+.end

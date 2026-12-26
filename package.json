@@ -1,0 +1,15 @@
+{
+  "name": "arcguard-ai",
+  "version": "1.0.0",
+  "description": "ArcGuard AI — Commercial-Grade Smart AFDD (IEC 62606), Type-A RCD & Edge-AI Energy Analyzer",
+  "private": true,
+  "scripts": {
+    "start": "node web/server.js",
+    "build:firmware": "mkdir -p firmware/build && g++ -std=c++17 -O3 -Wall -Wextra -pthread -Ifirmware/include firmware/src/dsp_pipeline.cpp firmware/src/arc_classifier.cpp firmware/src/nilm_engine.cpp firmware/src/hybrid_breaker.cpp firmware/src/native_hil_engine.cpp -o firmware/build/arcguard_hil",
+    "test:iec62606": "mkdir -p firmware/build && g++ -std=c++17 -O3 -Wall -Wextra -Ifirmware/include firmware/src/dsp_pipeline.cpp firmware/src/arc_classifier.cpp firmware/src/nilm_engine.cpp firmware/src/hybrid_breaker.cpp firmware/tests/test_arcguard_iec62606.cpp -o firmware/build/test_arcguard_iec62606 && ./firmware/build/test_arcguard_iec62606",
+    "verify:spice": "python3 hardware/spice/run_spice_validation.py"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
