@@ -143,10 +143,10 @@
     const h = canvas.height;
     const midY = h / 2;
 
-    ctx.fillStyle = '#0f1720';
+    ctx.fillStyle = '#161315';
     ctx.fillRect(0, 0, w, h);
 
-    ctx.strokeStyle = '#1e2c3b';
+    ctx.strokeStyle = '#292326';
     ctx.lineWidth = 1;
     for (let gx = 1; gx < 10; gx++) {
       const x = (gx / 10) * w;
@@ -162,7 +162,7 @@
       ctx.lineTo(w, y);
       ctx.stroke();
     }
-    ctx.strokeStyle = '#33465c';
+    ctx.strokeStyle = '#473c40';
     ctx.beginPath();
     ctx.moveTo(0, midY);
     ctx.lineTo(w, midY);
@@ -190,16 +190,16 @@
       ctx.stroke();
     };
 
-    if (showV) plotLine(vArr, maxV, 'rgba(56, 189, 248, 0.80)', 1.5);
-    if (showHf) plotLine(hfArr, peakHf, 'rgba(251, 113, 133, 0.90)', 1.35);
-    if (showI) plotLine(iArr, peakI, '#fbbf24', 2.2);
+    if (showV) plotLine(vArr, maxV, 'rgba(92, 194, 242, 0.80)', 1.5);
+    if (showHf) plotLine(hfArr, peakHf, 'rgba(242, 100, 120, 0.90)', 1.35);
+    if (showI) plotLine(iArr, peakI, '#f4b942', 2.2);
 
     ctx.font = '11px ui-monospace, Menlo, monospace';
-    ctx.fillStyle = '#94a3b8';
+    ctx.fillStyle = '#a89b96';
     ctx.fillText('2.0 ms/div · 40 kSPS', 10, 16);
-    ctx.fillStyle = '#fbbf24';
+    ctx.fillStyle = '#f4b942';
     ctx.fillText(`I: ±${peakI.toFixed(1)}A`, w - 190, 16);
-    ctx.fillStyle = '#fb7185';
+    ctx.fillStyle = '#f26478';
     ctx.fillText(`HF: ±${peakHf.toFixed(1)}A`, w - 96, 16);
   }
 
@@ -214,10 +214,10 @@
     const padT = 18;
     const plotH = h - padB - padT;
 
-    ctx.fillStyle = '#0f1720';
+    ctx.fillStyle = '#161315';
     ctx.fillRect(0, 0, w, h);
 
-    ctx.strokeStyle = '#1e2c3b';
+    ctx.strokeStyle = '#292326';
     ctx.lineWidth = 1;
     [0.25, 0.5, 0.75].forEach((f) => {
       const y = padT + plotH * (1 - f);
@@ -237,15 +237,15 @@
       const x = 12 + k * stepW;
       const y = padT + (plotH - barH);
 
-      if (k === 0) ctx.fillStyle = '#38bdf8';
-      else if (k % 2 === 1 && pct > 0.08) ctx.fillStyle = '#fb7185';
-      else if (pct > 0.12) ctx.fillStyle = '#fbbf24';
-      else ctx.fillStyle = '#64748b';
+      if (k === 0) ctx.fillStyle = '#d97757';
+      else if (k % 2 === 1 && pct > 0.08) ctx.fillStyle = '#f26478';
+      else if (pct > 0.12) ctx.fillStyle = '#f4b942';
+      else ctx.fillStyle = '#756864';
 
       ctx.fillRect(x, y, Math.max(4, stepW - 5), barH);
 
       if (k === 0 || ((k + 1) % 2 === 1 && (k + 1) <= 15) || k + 1 === 25) {
-        ctx.fillStyle = '#94a3b8';
+        ctx.fillStyle = '#a89b96';
         ctx.font = '10px ui-monospace, Menlo, monospace';
         ctx.fillText(`H${k + 1}`, x, h - 7);
       }

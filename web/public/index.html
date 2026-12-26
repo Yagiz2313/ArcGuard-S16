@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ArcGuard S16 — Ark Koruma Rölesi (AFDD) &amp; Enerji İzleme</title>
   <meta name="description" content="IEC 62606 uyumlu ark koruma rölesi, Tip-A kaçak akım korumalı hibrit kesici ve 40 kHz şebeke analiz paneli." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='5' fill='%231e3a5f'/%3E%3Cpath d='M15.5 5.5L8.5 15h5.2l-1.8 7.5L19.5 13h-5.2l1.2-7.5z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='5' fill='%238c2329'/%3E%3Cpath d='M15.5 5.5L8.5 15h5.2l-1.8 7.5L19.5 13h-5.2l1.2-7.5z' fill='%23fbf8f6'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
@@ -54,7 +54,7 @@
     <!-- ==================== TAB 1: PANO & OSİLOSKOP ==================== -->
     <section id="tab-live" class="tab-panel active">
       <div class="live-layout">
-        <!-- LEFT COLUMN: RAL 7035 DIN-RAIL BREAKER UNIT + PROTECTION SETTINGS -->
+        <!-- LEFT COLUMN: WARM STONE & CRIMSON DIN-RAIL BREAKER UNIT -->
         <aside class="hardware-column">
           <div class="panel twin-panel">
             <div class="panel-header">
@@ -62,77 +62,80 @@
               <span class="mono-meta">2 Modül · 36 mm</span>
             </div>
 
-            <!-- Classic RAL 7035 European DIN-Rail Breaker Front View -->
+            <!-- Classic European DIN-Rail Breaker with Heritage Crimson Accent Stripe -->
             <div class="din-twin-wrap">
               <svg id="din-twin-svg" viewBox="0 0 260 364" width="260" height="364" role="img" aria-label="ArcGuard S16 2-Modül DIN Rayı Sigorta Modülü">
                 <!-- Brushed Aluminum 35mm DIN Rail Behind Module -->
-                <rect x="0" y="158" width="260" height="48" fill="#cbd3de" />
-                <line x1="0" y1="164" x2="260" y2="164" stroke="#9aa5b5" stroke-width="2" />
-                <line x1="0" y1="200" x2="260" y2="200" stroke="#9aa5b5" stroke-width="2" />
+                <rect x="0" y="158" width="260" height="48" fill="#c7bfb8" />
+                <line x1="0" y1="164" x2="260" y2="164" stroke="#9d938c" stroke-width="2" />
+                <line x1="0" y1="200" x2="260" y2="200" stroke="#9d938c" stroke-width="2" />
 
-                <!-- RAL 7035 Flame-Retardant Polycarbonate Housing -->
-                <rect x="36" y="14" width="188" height="336" rx="6" fill="#e9edf2" stroke="#9ea9b8" stroke-width="1.8" />
-                <rect x="44" y="22" width="172" height="320" rx="3" fill="#f3f5f8" stroke="#cfd6e0" stroke-width="1" />
+                <!-- Warm Gray Flame-Retardant Polycarbonate Housing -->
+                <rect x="36" y="14" width="188" height="336" rx="6" fill="#e7e1db" stroke="#a69a92" stroke-width="1.8" />
+                <rect x="44" y="22" width="172" height="320" rx="3" fill="#f1ece7" stroke="#cfc5bd" stroke-width="1" />
+
+                <!-- Heritage Crimson Industrial Accent Bar (ABB/Swiss Instrument Style) -->
+                <rect x="44" y="75" width="172" height="3.5" fill="#8c2329" />
 
                 <!-- Top Brass Screw Terminals (L-IN / N-IN) -->
                 <g class="terminals-top">
-                  <rect x="64" y="28" width="44" height="30" rx="3" fill="#dce2ea" stroke="#a6b1c0" />
-                  <circle cx="86" cy="43" r="10" fill="#bfa161" stroke="#8f753d" stroke-width="1.2" />
+                  <rect x="64" y="28" width="44" height="30" rx="3" fill="#ddd5ce" stroke="#b0a49b" />
+                  <circle cx="86" cy="43" r="10" fill="#be9f60" stroke="#8d723b" stroke-width="1.2" />
                   <line x1="79" y1="43" x2="93" y2="43" stroke="#473819" stroke-width="2.2" />
-                  <text x="86" y="71" text-anchor="middle" fill="#4b5563" font-family="ui-monospace, monospace" font-size="9" font-weight="600">1 · L-IN</text>
+                  <text x="86" y="70" text-anchor="middle" fill="#574c49" font-family="ui-monospace, monospace" font-size="9" font-weight="600">1 · L-IN</text>
 
-                  <rect x="152" y="28" width="44" height="30" rx="3" fill="#dce2ea" stroke="#a6b1c0" />
-                  <circle cx="174" cy="43" r="10" fill="#bfa161" stroke="#8f753d" stroke-width="1.2" />
+                  <rect x="152" y="28" width="44" height="30" rx="3" fill="#ddd5ce" stroke="#b0a49b" />
+                  <circle cx="174" cy="43" r="10" fill="#be9f60" stroke="#8d723b" stroke-width="1.2" />
                   <line x1="167" y1="43" x2="181" y2="43" stroke="#473819" stroke-width="2.2" />
-                  <text x="174" y="71" text-anchor="middle" fill="#4b5563" font-family="ui-monospace, monospace" font-size="9" font-weight="600">N · IN</text>
+                  <text x="174" y="70" text-anchor="middle" fill="#574c49" font-family="ui-monospace, monospace" font-size="9" font-weight="600">N · IN</text>
                 </g>
 
                 <!-- Pad-Printed Industrial Front Plate Markings -->
-                <text x="54" y="93" fill="#16202c" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="13.5">ArcGuard S16</text>
-                <text id="svg-rating-label" x="54" y="106" fill="#526071" font-family="ui-monospace, monospace" font-size="8.5">B16 · 230V~ 50Hz · 30mA</text>
+                <text x="54" y="95" fill="#211a19" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="13.5">ArcGuard S16</text>
+                <text id="svg-rating-label" x="54" y="107" fill="#574c49" font-family="ui-monospace, monospace" font-size="8.5">B16 · 230V~ 50Hz · 30mA</text>
 
                 <!-- Status LED Lightpipe Window -->
-                <rect x="176" y="81" width="30" height="10" rx="5" fill="#d3dae3" stroke="#aeb8c6" stroke-width="0.8" />
-                <rect id="svg-lightpipe" x="178" y="83" width="26" height="6" rx="3" fill="#15803d" />
-                <text id="svg-status-word" x="191" y="104" text-anchor="middle" fill="#15803d" font-family="ui-monospace, monospace" font-size="8" font-weight="700">DEVREDE</text>
+                <rect x="176" y="83" width="30" height="10" rx="5" fill="#d6cdc6" stroke="#b2a59d" stroke-width="0.8" />
+                <rect id="svg-lightpipe" x="178" y="85" width="26" height="6" rx="3" fill="#1f6e43" />
+                <text id="svg-status-word" x="191" y="106" text-anchor="middle" fill="#1f6e43" font-family="ui-monospace, monospace" font-size="8" font-weight="700">DEVREDE</text>
 
                 <!-- Recessed High-Contrast 0.91" OLED Telemetry Strip -->
-                <rect x="52" y="114" width="156" height="44" rx="3" fill="#101820" stroke="#6c788a" stroke-width="1.4" />
-                <text id="oled-line-1" x="62" y="132" fill="#e2f4ff" font-family="ui-monospace, monospace" font-size="12" font-weight="600">230.0V   0.00A</text>
-                <text id="oled-line-2" x="62" y="149" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="10.5">0 W  ·  ARK: %0</text>
+                <rect x="52" y="116" width="156" height="44" rx="3" fill="#161315" stroke="#7d706b" stroke-width="1.4" />
+                <text id="oled-line-1" x="62" y="134" fill="#f5ebe6" font-family="ui-monospace, monospace" font-size="12" font-weight="600">230.0V   0.00A</text>
+                <text id="oled-line-2" x="62" y="150" fill="#f2b880" font-family="ui-monospace, monospace" font-size="10.5">0 W  ·  ARK: %0</text>
 
                 <!-- Interactive Mechanical Toggle Lever Assembly -->
                 <g id="svg-toggle-group" class="svg-clickable" tabindex="0" role="button" aria-label="Kesici mandalını aç veya kapat">
-                  <text x="130" y="172" text-anchor="middle" fill="#334155" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">I · ON (KAPALI)</text>
-                  <rect x="68" y="177" width="124" height="58" rx="4" fill="#cfd6e0" stroke="#96a2b2" stroke-width="1.2" />
-                  <rect x="74" y="182" width="112" height="48" rx="3" fill="#232c38" />
-                  <!-- Sliding Charcoal Switch Handle -->
+                  <text x="130" y="173" text-anchor="middle" fill="#443a38" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">I · ON (KAPALI)</text>
+                  <rect x="68" y="178" width="124" height="58" rx="4" fill="#d6cdc6" stroke="#a69a92" stroke-width="1.2" />
+                  <rect x="74" y="183" width="112" height="48" rx="3" fill="#231c1c" />
+                  <!-- Sliding Matte Charcoal Switch Handle with Subtle Crimson Tip -->
                   <g id="svg-lever-handle" transform="translate(0, 0)">
-                    <rect x="78" y="184" width="104" height="22" rx="3" fill="#3b4759" stroke="#1e2530" stroke-width="1.2" />
-                    <line x1="94" y1="195" x2="166" y2="195" stroke="#cbd5e1" stroke-width="1.6" />
+                    <rect x="78" y="185" width="104" height="22" rx="3" fill="#3a2f30" stroke="#1e1717" stroke-width="1.2" />
+                    <line x1="94" y1="196" x2="166" y2="196" stroke="#c9b8b2" stroke-width="1.6" />
                   </g>
-                  <text x="130" y="247" text-anchor="middle" fill="#334155" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">O · OFF (AÇIK)</text>
+                  <text x="130" y="248" text-anchor="middle" fill="#443a38" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700">O · OFF (AÇIK)</text>
                 </g>
 
                 <!-- IEC 62606 Mandatory Front Test Pushbutton -->
                 <g id="svg-test-btn" class="svg-clickable" tabindex="0" role="button" aria-label="IEC 62606 Test Butonu">
-                  <rect x="54" y="255" width="76" height="25" rx="3" fill="#f59e0b" stroke="#b45309" stroke-width="1.2" />
-                  <text x="92" y="271" text-anchor="middle" fill="#1c1917" font-family="ui-monospace, monospace" font-size="10" font-weight="700">T · TEST</text>
+                  <rect x="54" y="256" width="76" height="25" rx="3" fill="#8c2329" stroke="#66171b" stroke-width="1.2" />
+                  <text x="92" y="272" text-anchor="middle" fill="#fbf8f6" font-family="ui-monospace, monospace" font-size="10" font-weight="700">T · TEST</text>
                 </g>
-                <text x="140" y="265" fill="#475569" font-family="ui-monospace, monospace" font-size="8" font-weight="600">IEC 62606 AFDD</text>
-                <text x="140" y="277" fill="#64748b" font-family="ui-monospace, monospace" font-size="8">Tip-A · 6000A</text>
+                <text x="140" y="266" fill="#443a38" font-family="ui-monospace, monospace" font-size="8" font-weight="600">IEC 62606 AFDD</text>
+                <text x="140" y="278" fill="#6e625e" font-family="ui-monospace, monospace" font-size="8">Tip-A · 6000A</text>
 
                 <!-- Bottom Brass Screw Terminals (L-OUT / N-OUT) -->
                 <g class="terminals-bottom">
-                  <text x="86" y="298" text-anchor="middle" fill="#4b5563" font-family="ui-monospace, monospace" font-size="9" font-weight="600">2 · L-OUT</text>
-                  <rect x="64" y="304" width="44" height="30" rx="3" fill="#dce2ea" stroke="#a6b1c0" />
-                  <circle cx="86" cy="319" r="10" fill="#bfa161" stroke="#8f753d" stroke-width="1.2" />
-                  <line x1="79" y1="319" x2="93" y2="319" stroke="#473819" stroke-width="2.2" />
+                  <text x="86" y="299" text-anchor="middle" fill="#574c49" font-family="ui-monospace, monospace" font-size="9" font-weight="600">2 · L-OUT</text>
+                  <rect x="64" y="305" width="44" height="30" rx="3" fill="#ddd5ce" stroke="#b0a49b" />
+                  <circle cx="86" cy="320" r="10" fill="#be9f60" stroke="#8d723b" stroke-width="1.2" />
+                  <line x1="79" y1="320" x2="93" y2="320" stroke="#473819" stroke-width="2.2" />
 
-                  <text x="174" y="298" text-anchor="middle" fill="#4b5563" font-family="ui-monospace, monospace" font-size="9" font-weight="600">N · OUT</text>
-                  <rect x="152" y="304" width="44" height="30" rx="3" fill="#dce2ea" stroke="#a6b1c0" />
-                  <circle cx="174" cy="319" r="10" fill="#bfa161" stroke="#8f753d" stroke-width="1.2" />
-                  <line x1="167" y1="319" x2="181" y2="319" stroke="#473819" stroke-width="2.2" />
+                  <text x="174" y="299" text-anchor="middle" fill="#574c49" font-family="ui-monospace, monospace" font-size="9" font-weight="600">N · OUT</text>
+                  <rect x="152" y="305" width="44" height="30" rx="3" fill="#ddd5ce" stroke="#b0a49b" />
+                  <circle cx="174" cy="320" r="10" fill="#be9f60" stroke="#8d723b" stroke-width="1.2" />
+                  <line x1="167" y1="320" x2="181" y2="320" stroke="#473819" stroke-width="2.2" />
                 </g>
               </svg>
             </div>

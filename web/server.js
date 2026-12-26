@@ -378,14 +378,14 @@ function generateIncidentReportHtml(inc) {
   return `<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
 <title>ArcGuard S16 — Kesme ve Arıza Kayıt Raporu #${inc.incident_id}</title>
 <style>
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #17212e; max-width: 820px; margin: 32px auto; padding: 0 20px; line-height: 1.5; }
-  .hdr { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #1e3a5f; padding-bottom: 12px; margin-bottom: 20px; }
-  .badge { background: #b91c1c; color: #fff; padding: 4px 10px; font-weight: 700; font-size: 12px; letter-spacing: 0.04em; border-radius: 3px; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #211a19; max-width: 820px; margin: 32px auto; padding: 0 20px; line-height: 1.5; background: #faf7f4; }
+  .hdr { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #8c2329; padding-bottom: 12px; margin-bottom: 20px; }
+  .badge { background: #8c2329; color: #fff; padding: 4px 10px; font-weight: 700; font-size: 12px; letter-spacing: 0.04em; border-radius: 3px; }
   .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0; }
-  .card { border: 1px solid #cbd5e1; padding: 12px; background: #f8fafc; border-radius: 4px; }
-  .lbl { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.03em; }
+  .card { border: 1px solid #d1c6be; padding: 12px; background: #f3eee9; border-radius: 4px; }
+  .lbl { font-size: 11px; color: #6e625e; text-transform: uppercase; letter-spacing: 0.03em; }
   .val { font-size: 20px; font-weight: 700; font-family: monospace; margin-top: 4px; }
-  svg { width: 100%; background: #0f1720; border-radius: 4px; display: block; margin-top: 12px; }
+  svg { width: 100%; background: #161315; border-radius: 4px; display: block; margin-top: 12px; }
   .foot { margin-top: 28px; font-size: 12px; color: #475569; border-top: 1px solid #e2e8f0; padding-top: 12px; }
 </style></head><body>
 <div class="hdr">
